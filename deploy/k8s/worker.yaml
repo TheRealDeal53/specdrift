@@ -1,0 +1,29 @@
+# Go verification workers. Kafka and Redis run on the host (reachable at 192.168.5.2 from a
+# colima/kind cluster); the autoscaler in deploy/autoscaler.py sets replicas from consumer lag.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: specdrift-go-worker
+  labels: {app: specdrift-go-worker}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: specdrift-go-worker}
+  template:
+    metadata:
+      labels: {app: specdrift-go-worker}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          image: specdrift-go-worker:2
+          imagePullPolicy: Never
+          args: ["-broker", "192.168.5.2:59094", "-redis", "redis://192.168.5.2:56379/3"]
+          resources:
+            requests: {cpu: 500m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}

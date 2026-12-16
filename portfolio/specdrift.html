@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecDrift</title>
+<meta name="claude:search" content="A portfolio case study page for SpecDrift, a tool that runs a Python library's documentation examples against old and new releases, finds the ones an upgrade breaks, and proposes verified fixes. It shows a drawn hero of one real numpy break being caught and repaired, measured results as bar charts, an autoscaling chart, repair diffs, the system architecture and the tech stack. Clean white and concrete-grey design with black type and one yellow accent, like an architecture monograph or engineering case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#0b0b0b,#f1f1ed);--soft:light-dark(#55554f,#a9a9a2);
+--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#ececea,#232322);--line:light-dark(#0b0b0b,#f1f1ed);
+--hair:light-dark(#c4c4bf,#3d3d3a);--yel:#ffe600;--red:light-dark(#c4281c,#ff7a6b);--ok:light-dark(#1e6b3a,#7ad39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane)}.plane2{background:var(--plane2)}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,46px);max-width:22ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:62ch;margin-top:16px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+nav b{font-weight:700;font-size:18px;margin-right:auto}
+nav .scroll{display:flex;gap:4px}
+nav .scroll a{flex:none;white-space:nowrap;text-decoration:none;font-size:15px;color:var(--soft);padding:10px 12px;border-radius:6px}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:var(--plane2)}
+@media(max-width:700px){nav .wrap{flex-wrap:wrap;gap:0}nav b{width:100%;padding-top:12px}nav .scroll{margin-inline:-12px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,5vw,72px)}
+.hero h1{font-size:clamp(36px,4.4vw,52px)}
+.hero .who{font-size:15px;color:var(--soft);margin-top:28px;line-height:1.5}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+#draw{width:100%;height:auto;display:block}
+#draw text{font-family:"IBM Plex Mono",ui-monospace,monospace}
+#draw .t{font-family:"Hanken Grotesk",system-ui,sans-serif}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.figs div{padding:22px 20px 4px 0;border-right:1px solid var(--hair);margin-right:20px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.figs span{display:block;font-size:15px;color:var(--soft);margin-top:10px;max-width:22ch}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{border-right:0;border-bottom:1px solid var(--hair);padding-bottom:18px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{list-style:none;padding:20px 18px 22px;border-top:1.5px solid var(--line);border-right:1px solid var(--hair)}
+.steps li:last-child{border-right:0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-weight:600;font-size:14px;margin-bottom:16px}
+.steps p{font-size:15px;color:var(--soft);margin-top:8px}
+.steps{padding:0;margin:0}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2n){border-right:0}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-right:0}}
+
+/* bars */
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:14px;align-items:center;font-size:15px}
+.bar .track{height:26px;background:var(--plane2);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--hair)}
+.bar.top .fill{background:var(--ink)}
+.bar.top{font-weight:600}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3.6em}.bar .lbl{grid-column:1/-1;margin-bottom:-8px}}
+.cap{font-size:14px;color:var(--soft);margin-top:16px;max-width:70ch}
+.card{background:var(--bg);border:1px solid var(--hair);border-radius:4px;padding:clamp(20px,2.4vw,32px)}
+.plane .card{border-color:transparent}
+.big{font-size:clamp(44px,5vw,68px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.kv b{display:block;font-size:28px;font-weight:600;line-height:1}
+.kv span{font-size:14px;color:var(--soft)}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+th{font-weight:600;border-bottom:1.5px solid var(--line)}
+td.n,th.n{text-align:right}
+
+/* diffs */
+.diffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.diffs{grid-template-columns:minmax(0,1fr)}}
+.diff{background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--hair)}
+.diff header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--hair)}
+.diff header b{font-weight:600}
+.diff pre{margin:0;padding:14px 16px;font-size:13.5px;line-height:1.6}
+.diff .m{color:var(--red);display:block}.diff .p{color:var(--ok);display:block}.diff .c{color:var(--soft);display:block}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--red)}
+
+/* timeline chart */
+#k8s{width:100%;height:300px;display:block}
+.split{display:flex;height:44px;border-radius:3px;overflow:hidden;margin-top:18px}
+.split div{display:flex;align-items:center;padding:0 10px;font-size:14px;white-space:nowrap;overflow:hidden}
+.split .a{background:var(--ink);color:var(--bg)}.split .b{background:var(--soft);color:var(--bg)}.split .c{background:var(--hair)}.split .d{background:var(--plane2);color:var(--soft)}
+.legendrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;font-size:14px}
+.legendrow b{display:block;font-size:22px;font-weight:600}
+@media(max-width:560px){.legendrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.col{padding:0 18px;border-left:1px solid var(--hair)}
+.col:first-child{border-left:0;padding-left:0}
+.col h3{font-size:15px;color:var(--soft);font-weight:500;margin-bottom:14px}
+.node{background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:14px 14px 12px;margin-bottom:12px}
+.node b{display:block;font-size:16px}
+.node span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.4}
+.node.dim{border-style:dashed;border-color:var(--soft)}
+.flow{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin:-4px 0 12px}
+.flow::before{content:"";flex:none;width:22px;height:1.5px;background:var(--soft)}
+@media(max-width:900px){.arch{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.col:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.arch{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;padding:7px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--hair)}
+.chips.no span{background:transparent;border-style:dashed;color:var(--soft)}
+.stackgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.stackgrid h3{margin-bottom:12px}
+@media(max-width:820px){.stackgrid{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1.5px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
+footer p{font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav><div class="wrap band" style="padding-block:0">
+  <b>SpecDrift</b>
+  <div class="scroll">
+    <a href="#how">How it works</a><a href="#results">Results</a><a href="#repairs">Repairs</a><a href="#retrieval">Retrieval</a><a href="#scale">At scale</a><a href="#architecture">Architecture</a><a href="#stack">Stack</a>
+  </div>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Find every doc example an upgrade breaks. Fix the ones you can prove.</h1>
+    <p class="lede">It runs each code example in a Python library's docs against the old and the new release, side by side in a sandbox, and reports what crashed or changed. A fix is accepted only if it reproduces the old output on the new release.</p>
+    <div class="cta"><a class="btn solid" href="#results">See the results</a><a class="btn" href="https://claude.ai/artifact/UAABVUesdL8B3vetraoGDz">Evidence for every number</a></div>
+    <p class="who">Tested on numpy, pandas and networkx: 3,515 real examples, 14,060 sandboxed runs.</p>
+  </div>
+  <svg id="draw" viewBox="0 0 760 520" role="img" aria-label="Drawing of one numpy documentation example running on numpy 1.26.4 and 2.0.2. The old release returns nan, the new one raises AttributeError because np.NaN was removed. SpecDrift marks it broken and proposes np.nan, verified to give the same output.">
+    <defs>
+      <filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feOffset dx="0" dy="6"/><feGaussianBlur stdDeviation="0"/></filter>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--plane2)"/><stop offset="1" stop-color="var(--plane)"/></linearGradient>
+    </defs>
+    <!-- ground plane -->
+    <rect x="0" y="0" width="760" height="520" rx="6" fill="var(--plane)"/>
+    <path d="M0 440 L760 380 L760 520 L0 520 Z" fill="var(--plane2)" opacity=".6"/>
+
+    <!-- documentation page -->
+    <rect x="34" y="62" width="250" height="300" rx="5" fill="var(--hair)" transform="translate(8 10)"/>
+    <rect x="34" y="62" width="250" height="300" rx="5" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+    <rect x="34" y="62" width="250" height="34" rx="5" fill="var(--plane2)"/>
+    <line x1="34" y1="96" x2="284" y2="96" stroke="var(--line)" stroke-width="1"/>
+    <text x="50" y="84" font-size="13" class="t" font-weight="600" fill="var(--ink)">numpy docs · numpy.min</text>
+    <rect x="50" y="112" width="150" height="6" rx="3" fill="var(--plane)"/>
+    <rect x="50" y="126" width="200" height="6" rx="3" fill="var(--plane)"/>
+    <rect x="50" y="146" width="218" height="150" rx="3" fill="var(--plane2)"/>
+    <text font-size="12" fill="var(--ink)"><tspan x="62" y="170">&gt;&gt;&gt; b = np.arange(5.)</tspan><tspan x="62" y="194" fill="var(--red)">&gt;&gt;&gt; b[2] = np.NaN</tspan><tspan x="62" y="218">&gt;&gt;&gt; np.min(b)</tspan><tspan x="62" y="242" fill="var(--soft)">nan</tspan><tspan x="62" y="266">&gt;&gt;&gt; np.nanmin(b)</tspan><tspan x="62" y="290" fill="var(--soft)">0.0</tspan></text>
+    <rect x="50" y="312" width="180" height="6" rx="3" fill="var(--plane)"/>
+    <rect x="50" y="326" width="120" height="6" rx="3" fill="var(--plane)"/>
+    <text x="34" y="392" font-size="13" class="t" fill="var(--soft)">one of 3,515 documentation examples</text>
+
+    <!-- forks -->
+    <path d="M284 210 C 320 210, 320 140, 352 140" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    <path d="M284 210 C 320 210, 320 290, 352 290" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    <circle cx="284" cy="210" r="4" fill="var(--line)"/>
+
+    <!-- sandbox old -->
+    <g>
+      <rect x="352" y="96" width="176" height="92" rx="5" fill="var(--hair)" transform="translate(6 8)"/>
+      <rect x="352" y="96" width="176" height="92" rx="5" fill="url(#glass)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="366" y="118" font-size="12.5" class="t" font-weight="600" fill="var(--ink)">sandbox · numpy 1.26.4</text>
+      <line x1="352" y1="128" x2="528" y2="128" stroke="var(--line)" stroke-width="1"/>
+      <text x="366" y="152" font-size="12" fill="var(--ink)">nan, 0.0</text>
+      <text x="366" y="174" font-size="12" fill="var(--ok)">✓ ran twice, same</text>
+    </g>
+    <!-- sandbox new -->
+    <g>
+      <rect x="352" y="246" width="176" height="92" rx="5" fill="var(--hair)" transform="translate(6 8)"/>
+      <rect x="352" y="246" width="176" height="92" rx="5" fill="url(#glass)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="366" y="268" font-size="12.5" class="t" font-weight="600" fill="var(--ink)">sandbox · numpy 2.0.2</text>
+      <line x1="352" y1="278" x2="528" y2="278" stroke="var(--line)" stroke-width="1"/>
+      <text x="366" y="302" font-size="12" fill="var(--red)">AttributeError:</text>
+      <text x="366" y="322" font-size="12" fill="var(--red)">np.NaN removed</text>
+    </g>
+
+    <!-- compare -->
+    <path d="M534 142 C 572 142, 572 214, 598 214" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    <path d="M534 292 C 572 292, 572 214, 598 214" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    <!-- verdict: the one yellow element -->
+    <rect x="598" y="190" width="132" height="48" rx="24" fill="var(--hair)" transform="translate(4 6)"/>
+    <rect x="598" y="190" width="132" height="48" rx="24" fill="#ffe600" stroke="#0b0b0b" stroke-width="1.5"/>
+    <text x="664" y="220" font-size="15" class="t" font-weight="700" fill="#0b0b0b" text-anchor="middle">BROKEN</text>
+    <text x="664" y="258" font-size="12" class="t" fill="var(--soft)" text-anchor="middle">crash on new release</text>
+
+    <!-- repair card -->
+    <path d="M664 270 L664 312" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="474" y="318" width="262" height="140" rx="5" fill="var(--hair)" transform="translate(8 10)"/>
+    <rect x="474" y="318" width="262" height="140" rx="5" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+    <text x="490" y="342" font-size="12.5" class="t" font-weight="600" fill="var(--ink)">proposed repair</text>
+    <line x1="474" y1="352" x2="736" y2="352" stroke="var(--line)" stroke-width="1"/>
+    <text font-size="12.5"><tspan x="490" y="378" fill="var(--red)">- b[2] = np.NaN</tspan><tspan x="490" y="400" fill="var(--ok)">+ b[2] = np.nan</tspan></text>
+    <line x1="490" y1="414" x2="720" y2="414" stroke="var(--hair)" stroke-width="1"/>
+    <text x="490" y="438" font-size="12" fill="var(--ok)">✓ same output on 2.0.2</text>
+  </svg>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="figs">
+    <div><b>3,515</b><span>documentation examples tested, none picked by hand</span></div>
+    <div><b>71</b><span>examples that crash after the upgrade</span></div>
+    <div><b>319</b><span>examples that now print something different</span></div>
+    <div><b>2.5×</b><span>less work to find 90% of crashes, versus random order</span></div>
+    <div><b>15 / 15</b><span>automatic repairs verified and correct on review</span></div>
+  </div>
+</div></section>
+
+<section class="band plane" id="how"><div class="wrap">
+  <div class="head"><h2>Six stages, from a release diff to a verified fix</h2><p class="lede">Every claim is backed by execution: nothing is flagged from reading the code alone.</p></div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+  <div class="head"><h2>Run a third of the examples, catch 90% of the crashes</h2><p class="lede">SpecDrift orders examples so the likely breakages run first. The chart shows how much of the suite each ordering must run before it has found 90% of the crashes, averaged over the three libraries.</p></div>
+  <div class="two">
+    <div>
+      <div class="bars" id="rank"></div>
+      <p class="cap">Share of examples run to reach 90% of crashes; lower is better. On pandas no ordering beats random, because its crashes come from methods on objects the static resolver cannot type. The learned ranker is shown but not claimed: three libraries are too little training data.</p>
+    </div>
+    <div class="card plane2" style="border:0">
+      <p style="color:var(--soft);font-size:15px">NumPy 2 changed how scalars print</p>
+      <p class="big" style="margin-top:10px">208 → 14</p>
+      <p style="margin-top:12px">“Output changed” reports on numpy after separating real changes from formatting such as <code>np.float64(1.5)</code> versus <code>1.5</code>.</p>
+      <div class="kv">
+        <div><b>197</b><span>formatting-only, set aside</span></div>
+        <div><b>60</b><span>flaky, set aside</span></div>
+        <div><b>38%</b><span>fewer flagged than name search</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:clamp(36px,5vw,64px)">
+    <table class="stack">
+      <thead><tr><th>Library and upgrade</th><th class="n">Examples</th><th class="n">Crash</th><th class="n">Output changed</th><th class="n">Formatting only</th><th class="n">Flaky</th><th class="n">Rule repairs</th></tr></thead>
+      <tbody id="libs"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band plane" id="repairs"><div class="wrap">
+  <div class="head"><h2>Repairs are accepted by execution, not by the model</h2><p class="lede">A proposed fix must keep every assertion, run on the new release and print exactly what the old release printed. Rules derived from the API diff fixed 15 of the 71 crashes, all correct on review. A local language model then tried the other 56.</p></div>
+  <div class="diffs" id="diffs"></div>
+  <div class="two" style="margin-top:clamp(28px,4vw,48px)">
+    <div class="card">
+      <h3>Local-model agent on the 56 crashes the rules missed</h3>
+      <p style="color:var(--soft);margin-top:8px;font-size:15px">Qwen2.5 7B on Ollama, tool calls orchestrated with LangChain, with a retry, a smaller fallback model and a text fallback. Zero API cost.</p>
+      <div class="bars" style="margin-top:22px" id="agent"></div>
+    </div>
+    <div class="card">
+      <h3>Why 10 passed but only 7 count</h3>
+      <p style="margin-top:10px;font-size:15px">The verifier compares output, so three fixes slipped through that a reviewer would reject: one filters warnings by an invented message, one rewrites the example into something else, and one replaces each call with its hard-coded answer. They are reported as failures.</p>
+      <p style="margin-top:14px;font-size:15px;color:var(--soft)">Half the runs never produced a usable tool call; the text fallback rescued 16 of those 28.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="retrieval"><div class="wrap">
+  <div class="head"><h2>A fine-tuned reranker edges past keyword search</h2><p class="lede">Given a changed API, which examples should a reviewer look at first? 38 queries built from real crash messages, scored by NDCG@10. Rerankers are trained leave-one-library-out, so no library grades its own model.</p></div>
+  <div class="two">
+    <div><div class="bars" id="ndcg"></div>
+    <p class="cap">BM25 alone is already strong at 0.91 because crash messages name the API. Fine-tuning a MiniLM cross-encoder on past crashes lifts it to 0.92 and Recall@10 from 0.95 to 0.97, for 270 ms per query. Differences of about 0.01 are within run-to-run noise.</p></div>
+    <div class="card plane2" style="border:0">
+      <p style="color:var(--soft);font-size:15px">LoRA adapters</p>
+      <p class="big" style="margin-top:10px">98%</p>
+      <p style="margin-top:12px">of the full fine-tune's NDCG@10, training 74K of 22.7M weights (0.3%).</p>
+      <hr style="border:0;border-top:1px solid var(--hair);margin:24px 0">
+      <p style="color:var(--soft);font-size:15px">Redis cache on repeat lookups, p95</p>
+      <p class="big" style="margin-top:10px">355 → 0.27 ms</p>
+      <p style="margin-top:12px">Exposed with symbol lookup as an MCP server with 4 tools, tested with a real MCP client.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band plane" id="scale"><div class="wrap">
+  <div class="head"><h2>A 600-check burst, absorbed in three minutes</h2><p class="lede">Checks flow through a Kafka queue to Go workers on Kubernetes. An autoscaler reads the queue backlog and sets the pod count: here it went from 1 to 8 pods within seconds of the burst and back to 1 when the queue emptied.</p></div>
+  <div class="card"><svg id="k8s" role="img" aria-label="Queue backlog falling from 598 checks to zero over about 180 seconds while worker pods step from 1 up to 8, then down to 2 and 1."></svg></div>
+  <div class="two" style="margin-top:clamp(28px,4vw,48px)">
+    <div class="card">
+      <h3>Where a check's time goes</h3>
+      <p style="color:var(--soft);font-size:15px;margin-top:6px">OpenTelemetry spans from 240 checks: setup dominates, the example itself is a sliver.</p>
+      <div class="split" id="otel"></div>
+      <div class="legendrow" id="otelk"></div>
+    </div>
+    <div class="card">
+      <h3>Python worker rewritten in Go</h3>
+      <div class="bars" style="margin-top:18px" id="mem"></div>
+      <p class="cap">Peak memory per worker, same throughput (240 checks in 160 s versus 166 s with 4 workers). Verdicts from the cluster matched the Python engine on 592 of 600; the rest are Linux versus macOS timing and number formatting.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="architecture"><div class="wrap">
+  <div class="head"><h2>One engine, many ways in</h2><p class="lede">The Python engine does the analysis. Around it: a Spring Boot job service with idempotency keys and a transactional outbox, a Kafka work queue with idempotent consumers, and an Airflow DAG that backfilled networkx 3.0 through 3.3 (1,879 examples in 15 minutes, 5 regressions).</p></div>
+  <div class="arch" id="arch"></div>
+</div></section>
+
+<section class="band plane" id="stack"><div class="wrap">
+  <div class="head"><h2>Built with</h2><p class="lede">Everything listed is in the repository and exercised by a measured run or a test: 30 JUnit tests in the service, 46 pytest tests in the engine.</p></div>
+  <div class="stackgrid" id="stackgrid"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font-size:18px">SpecDrift</b><p>Pravanram Vijayabarath · documentation drift detection across library releases</p></div>
+  <p>Every number on this page comes from executed runs. <a href="https://claude.ai/artifact/UAABVUesdL8B3vetraoGDz">See the evidence</a>.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+const steps = [
+  ["Diff the releases", "Import both versions and compare their public APIs: removals, renames, signature and return changes."],
+  ["Link examples to APIs", "Parse each example's imports, aliases and attribute chains into a symbol graph, with Tree-sitter for cut-off snippets."],
+  ["Rank by risk", "Run first the examples that touch the most severe changes, fused with BM25 and embedding search."],
+  ["Run in a sandbox", "Execute each example twice on each release in a fresh, network-blocked process."],
+  ["Classify", "Crash, changed output, formatting only, flaky, environment failure or already broken."],
+  ["Repair and verify", "Propose fixes from the API diff or a model; accept only those that reproduce the old output."]
+];
+$("steps").innerHTML = steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("");
+
+const bars = (el, rows, max, fmt) => { $(el).innerHTML = rows.map(([l, v, top]) =>
+  `<div class="bar${top ? " top" : ""}"><span class="lbl">${l}</span><div class="track"><div class="fill" style="width:${(v / max * 100).toFixed(1)}%"></div></div><span class="v">${fmt(v)}</span></div>`).join(""); };
+
+bars("rank", [["Severity-weighted symbol graph", 34, 1], ["Hybrid (graph + BM25 + embeddings)", 36], ["Learned ranker", 41], ["BM25 keyword search", 59], ["Embeddings", 61], ["Random order", 87]], 100, v => v + "%");
+
+const libs = [
+  ["networkx 2.8.8 → 3.0", 597, 13, 1, 0, 0, 3],
+  ["numpy 1.26.4 → 2.0.2", 1062, 45, 14, 194, 60, 12],
+  ["pandas 2.3.3 → 3.0", 1856, 13, 304, 3, 0, 0],
+  ["Total", 3515, 71, 319, 197, 60, 15]
+];
+$("libs").innerHTML = libs.map(r => `<tr${r[0] === "Total" ? ' style="font-weight:600"' : ""}><td>${r[0]}</td>${r.slice(1).map(v => `<td class="n">${v.toLocaleString("en-US")}</td>`).join("")}</tr>`).join("");
+
+const diffs = [
+  ["networkx 2.8.8 → 3.0", "from_numpy_matrix was removed", ["A = np.array([[1, 1], [2, 1]])"], ["G = nx.from_numpy_matrix(A)"], ["G = nx.from_numpy_array(A)"]],
+  ["numpy 1.26.4 → 2.0.2", "byte_bounds moved to a submodule", ["I = np.eye(2, dtype='f'); I.dtype"], ["low, high = np.byte_bounds(I)"], ["low, high = np.lib.array_utils.byte_bounds(I)"]],
+  ["numpy 1.26.4 → 2.0.2", "compare_chararrays moved to np.char", ['b = np.array(["a", "a", "dec"])'], ['np.compare_chararrays(a, b, ">", True)'], ['np.char.compare_chararrays(a, b, ">", True)']],
+  ["numpy 1.26.4 → 2.0.2 · local model", "ndarray.newbyteorder was removed", ["A = np.array([1, 2, 3])"], ["A.newbyteorder().byteswap(inplace=True)"], ["A.view(A.dtype.newbyteorder()).byteswap(inplace=True)"]]
+];
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+$("diffs").innerHTML = diffs.map(([lib, why, ctx, rm, add]) => `<article class="diff"><header><b>${why}</b><span style="color:var(--soft)">${lib}</span></header><pre>${ctx.map(l => `<span class="c">  ${esc(l)}</span>`).join("")}${rm.map(l => `<span class="m">- ${esc(l)}</span>`).join("")}${add.map(l => `<span class="p">+ ${esc(l)}</span>`).join("")}<span class="p" style="margin-top:8px">✓ same output on the new release</span></pre></article>`).join("");
+
+bars("agent", [["Crashes attempted", 56], ["Passed the verifier", 10], ["Correct on review", 7, 1]], 56, v => v);
+
+bars("ndcg", [["BM25 + fine-tuned cross-encoder", .922, 1], ["Hybrid + fine-tuned cross-encoder", .918], ["BM25 keyword search", .912], ["Hybrid + LoRA cross-encoder", .897], ["Hybrid + off-the-shelf cross-encoder", .880], ["BM25 + embeddings hybrid", .829], ["OpenSearch BM25 + k-NN", .762], ["Qdrant vectors", .620], ["Postgres + pgvector hybrid", .614]], 1, v => v.toFixed(2));
+
+bars("mem", [["Python worker", 59], ["Go worker", 15, 1]], 60, v => "~" + v + " MB");
+
+const ot = [["Importing the library", 48.8, "a"], ["Interpreter startup", 23.9, "b"], ["Untraced process overhead", 19.7, "c"], ["Running the example", 3.7, "d"], ["Harness and queue", 3.9, "d"]];
+$("otel").innerHTML = ot.map(([l, v, c]) => `<div class="${c}" style="width:${v}%" title="${l} ${v}%">${v >= 15 ? v.toFixed(0) + "%" : ""}</div>`).join("");
+$("otelk").innerHTML = ot.slice(0, 4).map(([l, v]) => `<div><b>${v.toFixed(v < 10 ? 1 : 0)}%</b>${l}</div>`).join("");
+
+const arch = [
+  ["Ways in", [["Next.js web app", "Run scans, browse verdicts and diffs"], ["MCP server", "Symbol lookup and retrieval for any agent"], ["Airflow DAG", "Backfills a library's release history"]]],
+  ["Coordination", [["Spring Boot service", "Jobs with idempotency keys, outbox, leases, retries"], ["Kafka", "At-least-once queue, idempotent consumers"], ["Redis", "Done-markers and retrieval cache"]]],
+  ["Execution", [["Python engine", "API diff, symbol graph, ranking, verdicts, repair"], ["Go workers on Kubernetes", "Autoscaled on queue backlog"], ["Sandboxes", "Old and new release, network blocked, twice each"]]],
+  ["Knowledge", [["Rankers and reranker", "BM25, embeddings, fine-tuned cross-encoder, LoRA"], ["PostgreSQL + pgvector", "Example embeddings, hybrid search"], ["OpenTelemetry", "A trace per check, a span per phase"]]]
+];
+$("arch").innerHTML = arch.map(([h, ns]) => `<div class="col"><h3>${h}</h3>${ns.map(([b, s]) => `<div class="node"><b>${b}</b><span>${s}</span></div>`).join("")}</div>`).join("");
+
+const stack = [
+  ["Languages and services", ["Python", "Java", "Go", "TypeScript", "Spring Boot", "Next.js", "React"]],
+  ["Retrieval and models", ["PyTorch", "Sentence Transformers", "Hugging Face Transformers", "LoRA / PEFT", "BM25", "LangChain", "Ollama", "MCP"]],
+  ["Data and infrastructure", ["PostgreSQL + pgvector", "OpenSearch", "Qdrant", "Redis", "Kafka", "Kubernetes", "Airflow", "OpenTelemetry", "Docker", "SQLite"]],
+  ["Program analysis and testing", ["Python ast", "Tree-sitter", "JUnit", "pytest"]]
+];
+$("stackgrid").innerHTML = stack.map(([h, xs]) => `<div><h3>${h}</h3><div class="chips">${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("") +
+  `<div style="grid-column:1/-1"><h3>Not built yet</h3><div class="chips no"><span>AWS deployment</span><span>gRPC</span><span>A Claude API run of the repair agent</span><span>vLLM (the local model runs on Ollama)</span></div></div>`;
+
+// autoscaling chart: backlog area + pods step line, drawn at the svg's own width
+const tl = [[0,0,1],[5,0,1],[11,598,1],[16,593,8],[22,570,8],[27,551,8],[33,530,8],[38,512,8],[44,495,8],[49,476,8],[55,460,8],[60,442,8],[65,427,8],[71,411,8],[76,391,8],[82,371,8],[87,340,8],[93,297,8],[98,254,8],[104,212,8],[109,170,8],[115,146,8],[120,124,8],[126,101,8],[131,81,8],[137,62,8],[142,36,8],[148,28,2],[153,24,2],[158,24,2],[164,12,2],[169,9,2],[174,2,2],[180,0,2],[185,0,1],[190,0,1],[195,0,1],[201,0,1],[207,0,1],[212,0,1]];
+const svg = $("k8s");
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight, L = 44, R = 44, T = 34, B = 34;
+  const x = t => L + t / 212 * (W - L - R), yq = q => T + (1 - q / 600) * (H - T - B), yp = p => T + (1 - p / 8) * (H - T - B);
+  const area = `M${x(0)},${yq(0)} ` + tl.map(([t, q]) => `L${x(t).toFixed(1)},${yq(q).toFixed(1)}`).join(" ") + ` L${x(212)},${yq(0)} Z`;
+  let step = `M${x(0)},${yp(1)}`; for (let i = 1; i < tl.length; i++) step += ` L${x(tl[i][0]).toFixed(1)},${yp(tl[i - 1][2]).toFixed(1)} L${x(tl[i][0]).toFixed(1)},${yp(tl[i][2]).toFixed(1)}`;
+  const grid = [0, 200, 400, 600].map(q => `<line x1="${L}" x2="${W - R}" y1="${yq(q)}" y2="${yq(q)}" stroke="var(--hair)"/><text x="${L - 8}" y="${yq(q) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${q}</text>`).join("");
+  const pods = [1, 4, 8].map(p => `<text x="${W - R + 8}" y="${yp(p) + 4}" font-size="12" fill="var(--soft)">${p}</text>`).join("");
+  const ticks = [0, 60, 120, 180].map(t => `<text x="${x(t)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--soft)">${t}s</text>`).join("");
+  const narrow = W < 520;
+  svg.innerHTML = grid + pods + ticks +
+    `<path d="${area}" fill="var(--plane)"/>` +
+    `<path d="${step}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>` +
+    `<text x="${x(narrow ? 22 : 40)}" y="${yq(120)}" font-size="13" fill="var(--soft)">queue backlog</text>` +
+    `<text x="${x(narrow ? 40 : 70)}" y="${narrow ? yp(8) + 20 : yp(8) - 10}" font-size="13" font-weight="600" fill="var(--ink)">worker pods: 1 → 8</text>` +
+    `<text x="${x(150)}" y="${yp(2) - 10}" font-size="13" fill="var(--ink)">${narrow ? "" : "scale down"}</text>` +
+    `<text x="${L}" y="16" font-size="12" fill="var(--soft)">checks</text><text x="${W - R + 8}" y="16" font-size="12" fill="var(--soft)">pods</text>`;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+</body>
+</html>

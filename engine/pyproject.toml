@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specdrift"
+version = "0.1.0"
+description = "Detect and verify documentation-example regressions across library releases, and propose tested repairs."
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = []  # the core engine is stdlib-only so it can run inside minimal workers
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+dense = ["sentence-transformers>=3"]
+llm = ["anthropic>=0.40"]
+
+[project.scripts]
+specdrift = "specdrift.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["specdrift*"]
+
+[tool.setuptools.package-data]
+specdrift = ["_target/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: creates virtual environments and runs subprocesses"]

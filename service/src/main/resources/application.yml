@@ -1,0 +1,70 @@
+server:
+  port: 8080
+  # Loopback only by default: the API is unauthenticated and can install PyPI packages.
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  application:
+    name: specdrift-service
+  datasource:
+    # Local default: file-backed H2 in PostgreSQL mode. Use the "postgres" profile for PostgreSQL.
+    url: jdbc:h2:file:./data/specdrift;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+specdrift:
+  # Repository root (engine/, suites/). Relative to the service's working directory by default.
+  root: ${SPECDRIFT_ROOT:..}
+  engine:
+    # The engine CLI; "worker" is appended. Relative paths resolve against the service's working dir.
+    command: ["${specdrift.root}/engine/.venv/bin/python", "-m", "specdrift"]
+    cache-dir: ${SPECDRIFT_HOME:${user.home}/.specdrift}
+    report-dir: ./data/reports
+    timeout: 10m
+  worker:
+    id: ${HOSTNAME:local}
+    threads: 2
+    queue-capacity: 16
+    lease: 60s
+    relay-interval: 500ms
+    sweep-interval: 10s
+  retry:
+    max-attempts: 3
+    base-delay: 2s
+    max-delay: 2m
+  quota:
+    jobs-per-day: 200
+  # Projects created through the API keep their docs and generated suite file here.
+  workspace-dir: ./data/projects
+  github:
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+    default-tenant: default
+  projects:
+    - name: tabula
+      tenant: demo
+      repository: example/tabula
+      config-path: ${specdrift.root}/suites/tabula.toml
+      pip-package: tabula
+      baseline-requirement:
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/specdrift}
+    username: ${DATABASE_USER:specdrift}
+    password: ${DATABASE_PASSWORD:specdrift}

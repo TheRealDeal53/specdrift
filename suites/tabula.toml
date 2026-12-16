@@ -1,0 +1,27 @@
+# SpecDrift suite: the bundled tabula fixture, 1.0 -> 2.0. Runs offline.
+[suite]
+name = "tabula 1.0 -> 2.0"
+library = "tabula"
+docs = ["../fixtures/docs/tabula"]
+changelog = "../fixtures/libs/tabula-2.0/CHANGELOG.md"
+
+[old]
+python = "python3.12"
+paths = ["../fixtures/libs/tabula-1.0"]
+
+[new]
+python = "python3.12"
+paths = ["../fixtures/libs/tabula-2.0"]
+
+[execution]
+repeats = 2          # repeated runs per side expose flaky examples
+timeout_s = 20
+budget_s = 0         # 0 = run everything; set seconds to rank-and-cut
+workers = 4
+ranker = "hybrid"
+sandbox = "local"    # "docker" for untrusted code (see docs/security.md)
+
+[repair]
+enabled = true
+replay = "../fixtures/repairs/tabula-recorded.json"
+llm = false          # true: also ask Claude (needs `pip install specdrift[llm]` + credentials)

@@ -1,0 +1,63 @@
+{
+ "jobs": 600,
+ "complete": 600,
+ "by_kind": {
+  "COSMETIC_CHANGE": 130,
+  "PASS": 366,
+  "PREEXISTING_FAILURE": 24,
+  "BROKEN": 27,
+  "ENV_FAILURE": 29,
+  "BEHAVIOR_CHANGE": 13,
+  "FLAKY": 10,
+  "FIXED": 1
+ },
+ "agree_with_python_scan": 592,
+ "disagree": [
+  [
+   "numpy.matlib.md#L7",
+   "FLAKY",
+   "PASS"
+  ],
+  [
+   "numpy.md#L2622",
+   "FLAKY",
+   "PASS"
+  ],
+  [
+   "numpy.md#L2610",
+   "FLAKY",
+   "PASS"
+  ],
+  [
+   "numpy.fft.md#L193",
+   "BEHAVIOR_CHANGE",
+   "COSMETIC_CHANGE"
+  ],
+  [
+   "numpy.linalg.md#L91",
+   "PASS",
+   "COSMETIC_CHANGE"
+  ],
+  [
+   "numpy.ma.core.md#L1528",
+   "FLAKY",
+   "PASS"
+  ],
+  [
+   "numpy.linalg.md#L192",
+   "PASS",
+   "COSMETIC_CHANGE"
+  ],
+  [
+   "numpy.ma.core.md#L1540",
+   "FLAKY",
+   "PASS"
+  ]
+ ],
+ "queue_wait_s": {
+  "p50": 85.2467930316925,
+  "p95": 138.4038543701172,
+  "max": 168.55487489700317
+ },
+ "workers": 8
+}

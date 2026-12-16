@@ -1,0 +1,183 @@
+{
+ "suites": {
+  "networkx": {
+   "suite": "networkx 2.8.8 -> 3.0",
+   "old_version": "2.8.8",
+   "new_version": "3.0",
+   "docstrings": 597,
+   "statements": 3753,
+   "examples": 597,
+   "executions": 2388,
+   "verdicts": {
+    "BROKEN": 13,
+    "PASS": 542,
+    "ENV_FAILURE": 31,
+    "PREEXISTING_FAILURE": 10,
+    "BEHAVIOR_CHANGE": 1
+   },
+   "regressions": 14,
+   "flaky_or_env": 31,
+   "api_changes": {
+    "REMOVED": 115,
+    "ADDED": 21,
+    "DOC_CHANGED": 10,
+    "SIGNATURE_CHANGED": 18
+   },
+   "repairs": {
+    "REJECTED": 10,
+    "PENDING_REVIEW": 3
+   },
+   "accepted_from": {
+    "rules": 3
+   },
+   "cold_wall_seconds": 189.78,
+   "cold_execution_seconds": 856.366,
+   "workers": 8,
+   "examples_per_hour": 11325,
+   "executions_per_hour": 45299,
+   "linkage": {
+    "resolver": {
+     "flagged": 31,
+     "precision_regression": 0.4516,
+     "recall_regression": 1.0,
+     "recall_broken": 1.0
+    },
+    "grep": {
+     "flagged": 68,
+     "precision_regression": 0.2059,
+     "recall_regression": 1.0,
+     "recall_broken": 1.0
+    },
+    "broken_found_only_by_resolver": 0,
+    "broken_found_only_by_grep": 0
+   }
+  },
+  "numpy": {
+   "suite": "numpy 1.26.4 -> 2.0.2",
+   "old_version": "1.26.4",
+   "new_version": "2.0.2",
+   "docstrings": 1062,
+   "statements": 6729,
+   "examples": 1062,
+   "executions": 4248,
+   "verdicts": {
+    "PASS": 602,
+    "ENV_FAILURE": 104,
+    "FLAKY": 60,
+    "BROKEN": 45,
+    "PREEXISTING_FAILURE": 42,
+    "COSMETIC_CHANGE": 194,
+    "BEHAVIOR_CHANGE": 14,
+    "FIXED": 1
+   },
+   "regressions": 59,
+   "flaky_or_env": 164,
+   "api_changes": {
+    "REMOVED": 452,
+    "ADDED": 193,
+    "DOC_CHANGED": 158,
+    "SIGNATURE_CHANGED": 215,
+    "DEPRECATED": 11
+   },
+   "repairs": {
+    "REJECTED": 33,
+    "PENDING_REVIEW": 12
+   },
+   "accepted_from": {
+    "rules": 12
+   },
+   "cold_wall_seconds": 239.61,
+   "cold_execution_seconds": 904.315,
+   "workers": 8,
+   "examples_per_hour": 15956,
+   "executions_per_hour": 63824,
+   "linkage": {
+    "resolver": {
+     "flagged": 702,
+     "precision_regression": 0.0769,
+     "recall_regression": 0.9153,
+     "recall_broken": 0.9778
+    },
+    "grep": {
+     "flagged": 925,
+     "precision_regression": 0.0627,
+     "recall_regression": 0.9831,
+     "recall_broken": 1.0
+    },
+    "broken_found_only_by_resolver": 0,
+    "broken_found_only_by_grep": 1
+   }
+  },
+  "pandas": {
+   "suite": "pandas 2.3.3 -> 3.0.6",
+   "old_version": "2.3.3",
+   "new_version": "3.0.6",
+   "docstrings": 1856,
+   "statements": 8882,
+   "examples": 1856,
+   "executions": 7424,
+   "verdicts": {
+    "BEHAVIOR_CHANGE": 304,
+    "ENV_FAILURE": 75,
+    "PASS": 1324,
+    "BROKEN": 13,
+    "PREEXISTING_FAILURE": 136,
+    "COSMETIC_CHANGE": 3,
+    "FIXED": 1
+   },
+   "regressions": 317,
+   "flaky_or_env": 75,
+   "api_changes": {
+    "REMOVED": 279,
+    "ADDED": 304,
+    "SIGNATURE_CHANGED": 380,
+    "RETURN_CHANGED": 132,
+    "DOC_CHANGED": 144,
+    "DEPRECATED": 29,
+    "KIND_CHANGED": 5
+   },
+   "repairs": {
+    "REJECTED": 13
+   },
+   "accepted_from": {},
+   "cold_wall_seconds": 400.06,
+   "cold_execution_seconds": 968.828,
+   "workers": 8,
+   "examples_per_hour": 16701,
+   "executions_per_hour": 66806,
+   "linkage": {
+    "resolver": {
+     "flagged": 787,
+     "precision_regression": 0.2922,
+     "recall_regression": 0.7256,
+     "recall_broken": 0.6154
+    },
+    "grep": {
+     "flagged": 1466,
+     "precision_regression": 0.2053,
+     "recall_regression": 0.9495,
+     "recall_broken": 1.0
+    },
+    "broken_found_only_by_resolver": 0,
+    "broken_found_only_by_grep": 5
+   }
+  }
+ },
+ "totals": {
+  "docstrings": 3515,
+  "statements": 19364,
+  "examples": 3515,
+  "executions": 14060,
+  "regressions": 390,
+  "flaky_or_env": 270,
+  "broken": 71,
+  "behavior_change": 319,
+  "verified_repairs": 15
+ },
+ "audit": {
+  "sampled": 40,
+  "genuine": 40,
+  "seed": 20261213,
+  "by": "Claude (AI assistant), reading each example's code and both releases' outputs; not an independent human audit"
+ }
+}

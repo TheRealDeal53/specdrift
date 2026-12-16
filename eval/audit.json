@@ -1,0 +1,328 @@
+{
+ "by": "Claude (AI assistant), reading each example's code and both releases' outputs; not an independent human audit",
+ "seed": 20261213,
+ "population": 390,
+ "criterion": "genuine = the documented example's observable behaviour really differs between the two releases (not a sandbox, timing, ordering or formatting artifact)",
+ "items": [
+  {
+   "suite": "pandas",
+   "id": "pandas.core.tools.datetimes.md#L7",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 6 value '0   2015-02-04\\n1   2016-03-05\\ndtype: datetime64[ns]' became '0   2015-02-04\\n1   2016-03-05\\ndtype: datetime64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.datetimelike.md#L76",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"DatetimeIndex(['2001-01-01', '2001-01-02', '2001-01-03'], dtype='datetime64[ns]', freq='D')\" became \"DatetimeIndex(['2001-01-01', '2001-01-02', '2001-01-03'], dtype='datetime64[us]', freq='D')\"",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.extension.md#L305",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value '0   2020-01-01 10:00:00+00:00\\n1   2020-02-01 11:00:00+00:00\\ndtype: datetime64[ns, UTC]' became '0   2020-01-01 10:00:00+00:00\\n1   2020-02-01 11:00:00+00:00\\ndtype: datetime64[us, UTC]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.range.md#L225",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"Index(['c', 'c', 'b', 'c'], dtype='object')\" became \"Index(['c', 'c', 'b', 'c'], dtype='str')\"",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.categorical.md#L155",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"['a', 'b', 'a', 'b']\\nCategories (2, object): ['a' < 'b']\" became \"['a', 'b', 'a', 'b']\\nCategories (2, str): ['a' < 'b']\"",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.extension.md#L816",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value \"DatetimeIndex(['2014-08-01 10:00:00+05:30', '2014-08-01 11:00:00+05:30',\\n               '2014-08-01 12:00:00+05:30'],\\n              dtype='datetime64[ns, Asia/Calcutta]', freq='h')\" became \"DatetimeIndex(['2014-08-01 10:00:00+05:30', '2014-08-01 11:00:00+05:30',\\n               '2014-08-01 12:00:00+05:30'],\\n              dtype='datetime64[us, Asia/Calcutta]', freq='h')\"",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.datetimes.md#L64",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 6 value '0   2000-01-01\\n1   2000-01-02\\n2   2000-01-03\\ndtype: datetime64[ns]' became '0   2000-01-01\\n1   2000-01-02\\n2   2000-01-03\\ndtype: datetime64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.rec.md#L63",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 6: `newbyteorder` was removed from the ndarray class in NumPy 2.0. Use `arr.view(arr.dtype.newbyteorder(order))` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "networkx",
+   "id": "networkx.convert_matrix.md#L274",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 4: module 'networkx' has no attribute 'to_numpy_recarray'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.accessor.md#L367",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value \"Index(['March 10, 2018, 09:00:00 AM', 'March 10, 2018, 09:00:01 AM',\\n       'March 10, 2018, 09:00:02 AM'],\\n      dtype='object')\" became \"Index(['March 10, 2018, 09:00:00 AM', 'March 10, 2018, 09:00:01 AM',\\n       'March 10, 2018, 09:00:02 AM'],\\n      dtype='str')\"",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.resample.md#L204",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 7: 'DatetimeIndexResampler' object has no attribute 'fillna'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.accessor.md#L320",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value \"DatetimeIndex(['2014-08-01 10:00:00+05:30', '2014-08-01 11:00:00+05:30',\\n               '2014-08-01 12:00:00+05:30'],\\n              dtype='datetime64[ns, Asia/Calcutta]', freq='h')\" became \"DatetimeIndex(['2014-08-01 10:00:00+05:30', '2014-08-01 11:00:00+05:30',\\n               '2014-08-01 12:00:00+05:30'],\\n              dtype='datetime64[us, Asia/Calcutta]', freq='h')\"",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.md#L6312",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 2: `np.obj2sctype` was removed in the NumPy 2.0 release. Use `np.dtype(obj).type` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.polynomial.hermite_e.md#L47",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 3: module 'numpy' has no attribute 'RankWarning'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "networkx",
+   "id": "networkx.readwrite.gpickle.md#L16",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 3: module 'networkx' has no attribute 'write_gpickle'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.md#L5490",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 6: `np.NINF` was removed in the NumPy 2.0 release. Use `-np.inf` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.polynomial.chebyshev.md#L63",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 3: module 'numpy' has no attribute 'RankWarning'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.base.md#L202",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"Index(['b', 'c'], dtype='object')\" became \"Index(['b', 'c'], dtype='str')\"",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas._libs.tslibs.timestamps.md#L182",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: ModuleNotFoundError at line 6: No module named 'pytz'",
+   "category": "dependency no longer installed",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.extension.md#L835",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value '0   2020-01-01 10:00:00+00:00\\n1   2020-04-01 11:00:00+00:00\\ndtype: datetime64[ns, UTC]' became '0   2020-01-01 10:00:00+00:00\\n1   2020-04-01 11:00:00+00:00\\ndtype: datetime64[us, UTC]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.datetimes.md#L362",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 6 value '0   2000-01-01 00:00:00.000000\\n1   2000-01-01 00:00:00.000001\\n2   2000-01-01 00:00:00.000002\\ndtype: datetime64[ns]' became '0   2000-01-01 00:00:00.000000\\n1   2000-01-01 00:00:00.000001\\n2   2000-01-01 00:00:00.000002\\ndtype: datetime64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.md#L1661",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 9: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.datetimes.md#L84",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value '0   2018-01-01\\n1   2018-01-02\\n2   2018-01-03\\ndtype: datetime64[ns]' became '0   2018-01-01\\n1   2018-01-02\\n2   2018-01-03\\ndtype: datetime64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.strings.accessor.md#L1320",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value '0                 lower\\n1              CAPITALS\\n2    this is a sentence\\n3              SwApCaSe\\ndtype: object' became '0                 lower\\n1              CAPITALS\\n2    this is a sentence\\n3              SwApCaSe\\ndtype: str'",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.md#L5083",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 5: `np.Inf` was removed in the NumPy 2.0 release. Use `np.inf` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.ma.core.md#L1077",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value \"<class 'numpy.ma.core.MaskedArray'>\" became \"<class 'numpy.ma.MaskedArray'>\"",
+   "category": "class module path in repr",
+   "genuine": true
+  },
+  {
+   "suite": "networkx",
+   "id": "networkx.algorithms.link_analysis.hits_alg.md#L15",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 6: module 'networkx' has no attribute 'hits_numpy'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.generic.md#L1230",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 8 value '   age       born    name        toy\\n0  5.0        NaT  Alfred       None\\n1  6.0 1939-05-27  Batman  Batmobile\\n2  NaN 1940-04-25              Joker' became '   age       born    name        toy\\n0  5.0        NaT  Alfred        NaN\\n1  6.0 1939-05-27  Batman  Batmobile\\n2  NaN 1940-04-25              Joker'",
+   "category": "value or structure change",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.extension.md#L684",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value '0   2017-12-30\\n1   2017-12-31\\n2   2018-01-01\\ndtype: datetime64[ns]' became '0   2017-12-30\\n1   2017-12-31\\n2   2018-01-01\\ndtype: datetime64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.datetimes.md#L29",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"DatetimeIndex(['2023-01-01 00:00:00', '2023-01-01 01:00:00',\\n               '2023-01-01 02:00:00', '2023-01-01 03:00:00'],\\n              dtype='datetime64[ns]', freq='h')\" became \"DatetimeIndex(['2023-01-01 00:00:00', '2023-01-01 01:00:00',\\n               '2023-01-01 02:00:00', '2023-01-01 03:00:00'],\\n              dtype='datetime64[us]', freq='h')\"",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.datetimes.md#L294",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value '0   2017-12-30\\n1   2017-12-31\\n2   2018-01-01\\ndtype: datetime64[ns]' became '0   2017-12-30\\n1   2017-12-31\\n2   2018-01-01\\ndtype: datetime64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.ma.core.md#L2325",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 4: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.accessors.md#L180",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 6 value '0   0 days 00:00:01\\n1   0 days 00:00:02\\n2   0 days 00:00:03\\ndtype: timedelta64[ns]' became '0   0 days 00:00:01\\n1   0 days 00:00:02\\n2   0 days 00:00:03\\ndtype: timedelta64[us]'",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "numpy",
+   "id": "numpy.md#L585",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 9: `np.mat` was removed in the NumPy 2.0 release. Use `np.asmatrix` instead.",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.datetimelike.md#L120",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"DatetimeIndex(['2018-01-01 11:59:00', '2018-01-01 12:00:00',\\n               '2018-01-01 12:01:00'],\\n              dtype='datetime64[ns]', freq='min')\" became \"DatetimeIndex(['2018-01-01 11:59:00', '2018-01-01 12:00:00',\\n               '2018-01-01 12:01:00'],\\n              dtype='datetime64[us]', freq='min')\"",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "networkx",
+   "id": "networkx.convert_matrix.md#L247",
+   "kind": "BROKEN",
+   "reason": "ran on old release, fails on new: AttributeError at line 4: module 'networkx' has no attribute 'to_numpy_matrix'",
+   "category": "removed or moved API",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.base.md#L924",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"Index(['c', 'c', 'b', 'c'], dtype='object')\" became \"Index(['c', 'c', 'b', 'c'], dtype='str')\"",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.indexes.extension.md#L175",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 5 value \"['A', 'A', 'b']\\nCategories (2, object): ['A', 'b']\" became \"['A', 'A', 'b']\\nCategories (2, str): ['A', 'b']\"",
+   "category": "default string dtype",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.arrays.datetimelike.md#L87",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 4 value \"DatetimeIndex(['2001-01-01', '2001-01-02', '2001-01-03'], dtype='datetime64[ns]', freq='D')\" became \"DatetimeIndex(['2001-01-01', '2001-01-02', '2001-01-03'], dtype='datetime64[us]', freq='D')\"",
+   "category": "datetime/timedelta resolution",
+   "genuine": true
+  },
+  {
+   "suite": "pandas",
+   "id": "pandas.core.frame.md#L5479",
+   "kind": "BEHAVIOR_CHANGE",
+   "reason": "runs on both releases but line 18 value 'name         object\\nscore       float64\\nemployed       bool\\nkids          int64\\ndtype: object' became 'name            str\\nscore       float64\\nemployed       bool\\nkids          int64\\ndtype: object'",
+   "category": "default string dtype",
+   "genuine": true
+  }
+ ]
+}

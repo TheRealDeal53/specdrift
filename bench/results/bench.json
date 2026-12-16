@@ -1,0 +1,175 @@
+{
+ "suite": "tabula 1.0 -> 2.0",
+ "examples": 18,
+ "regressions": 9,
+ "total_execution_seconds": 2.3138,
+ "budgets_s": {
+  "10%": 0.2314,
+  "25%": 0.5785,
+  "50%": 1.1569
+ },
+ "verdicts": {
+  "combining.md#L7": "BROKEN",
+  "combining.md#L20": "BROKEN",
+  "combining.md#L34": "BROKEN",
+  "combining.md#L47": "PASS",
+  "getting-started.md#L9": "PASS",
+  "getting-started.md#L21": "BROKEN",
+  "getting-started.md#L35": "BROKEN",
+  "getting-started.md#L44": "PASS",
+  "getting-started.md#L55": "BROKEN",
+  "getting-started.md#L66": "BROKEN",
+  "getting-started.md#L77": "PASS",
+  "statistics.md#L7": "BEHAVIOR_CHANGE",
+  "statistics.md#L15": "BEHAVIOR_CHANGE",
+  "statistics.md#L24": "PASS",
+  "statistics.md#L34": "FLAKY",
+  "statistics.md#L43": "PASS",
+  "statistics.md#L54": "ENV_FAILURE",
+  "statistics.md#L64": "PASS"
+ },
+ "results": [
+  {
+   "ranker": "random",
+   "runs": 50,
+   "ndcg@10": 0.5199,
+   "recall_at_budget": {
+    "10%": 0.0467,
+    "25%": 0.22,
+    "50%": 0.4733
+   },
+   "seconds_to_full_recall": 2.208,
+   "fraction_of_time_to_full_recall": 0.9543,
+   "order": null
+  },
+  {
+   "ranker": "exact-symbol",
+   "runs": 1,
+   "ndcg@10": 1.0,
+   "recall_at_budget": {
+    "10%": 0.1111,
+    "25%": 0.4444,
+    "50%": 0.8889
+   },
+   "seconds_to_full_recall": 1.2188,
+   "fraction_of_time_to_full_recall": 0.5268,
+   "order": [
+    "combining.md#L7",
+    "combining.md#L20",
+    "combining.md#L34",
+    "getting-started.md#L55",
+    "getting-started.md#L66",
+    "statistics.md#L15",
+    "getting-started.md#L21",
+    "getting-started.md#L35",
+    "statistics.md#L7",
+    "statistics.md#L24",
+    "combining.md#L47",
+    "getting-started.md#L9",
+    "getting-started.md#L44",
+    "getting-started.md#L77",
+    "statistics.md#L34",
+    "statistics.md#L43",
+    "statistics.md#L54",
+    "statistics.md#L64"
+   ]
+  },
+  {
+   "ranker": "bm25",
+   "runs": 1,
+   "ndcg@10": 0.8447,
+   "recall_at_budget": {
+    "10%": 0.1111,
+    "25%": 0.4444,
+    "50%": 0.6667
+   },
+   "seconds_to_full_recall": 1.7312,
+   "fraction_of_time_to_full_recall": 0.7482,
+   "order": [
+    "getting-started.md#L21",
+    "getting-started.md#L55",
+    "getting-started.md#L66",
+    "getting-started.md#L35",
+    "combining.md#L7",
+    "combining.md#L34",
+    "combining.md#L47",
+    "statistics.md#L24",
+    "getting-started.md#L77",
+    "statistics.md#L7",
+    "combining.md#L20",
+    "getting-started.md#L9",
+    "statistics.md#L15",
+    "getting-started.md#L44",
+    "statistics.md#L54",
+    "statistics.md#L34",
+    "statistics.md#L64",
+    "statistics.md#L43"
+   ]
+  },
+  {
+   "ranker": "dense",
+   "runs": 1,
+   "ndcg@10": 0.7672,
+   "recall_at_budget": {
+    "10%": 0.1111,
+    "25%": 0.4444,
+    "50%": 0.6667
+   },
+   "seconds_to_full_recall": 2.0826,
+   "fraction_of_time_to_full_recall": 0.9001,
+   "order": [
+    "getting-started.md#L66",
+    "combining.md#L7",
+    "getting-started.md#L21",
+    "getting-started.md#L55",
+    "combining.md#L34",
+    "statistics.md#L64",
+    "getting-started.md#L44",
+    "combining.md#L20",
+    "getting-started.md#L9",
+    "combining.md#L47",
+    "getting-started.md#L35",
+    "statistics.md#L54",
+    "statistics.md#L15",
+    "statistics.md#L43",
+    "statistics.md#L24",
+    "statistics.md#L7",
+    "getting-started.md#L77",
+    "statistics.md#L34"
+   ]
+  },
+  {
+   "ranker": "hybrid",
+   "runs": 1,
+   "ndcg@10": 0.9259,
+   "recall_at_budget": {
+    "10%": 0.1111,
+    "25%": 0.4444,
+    "50%": 0.7778
+   },
+   "seconds_to_full_recall": 1.7393,
+   "fraction_of_time_to_full_recall": 0.7517,
+   "order": [
+    "combining.md#L7",
+    "getting-started.md#L66",
+    "getting-started.md#L55",
+    "getting-started.md#L21",
+    "combining.md#L34",
+    "combining.md#L20",
+    "getting-started.md#L35",
+    "combining.md#L47",
+    "statistics.md#L15",
+    "statistics.md#L24",
+    "getting-started.md#L9",
+    "getting-started.md#L44",
+    "statistics.md#L7",
+    "getting-started.md#L77",
+    "statistics.md#L64",
+    "statistics.md#L54",
+    "statistics.md#L43",
+    "statistics.md#L34"
+   ]
+  }
+ ],
+ "caveat": "Single small fixture suite; numbers describe this suite only and are not a general claim. Execution cost is wall-clock time measured on this machine."
+}

@@ -1,0 +1,25 @@
+# numpy 1.26 -> 2.0: upstream docstring examples from 1.26.4, run on both releases.
+[suite]
+name = "numpy 1.26.4 -> 2.0.2"
+library = "numpy"
+docs = ["docs"]
+
+[corpus]
+prelude = ["import numpy as np"]
+
+[old]
+python = "python3.12"
+requirements = ["numpy==1.26.4"]
+
+[new]
+python = "python3.12"
+requirements = ["numpy==2.0.2"]
+
+[execution]
+repeats = 2
+timeout_s = 20
+workers = 8
+ranker = "hybrid"
+
+[repair]
+enabled = true

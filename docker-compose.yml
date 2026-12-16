@@ -1,0 +1,37 @@
+# PostgreSQL + job service + web UI (http://localhost:3000).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: specdrift
+      POSTGRES_USER: specdrift
+      POSTGRES_PASSWORD: specdrift
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U specdrift"]
+      interval: 2s
+      retries: 30
+
+  service:
+    build:
+      context: .
+      dockerfile: docker/service.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SERVER_ADDRESS: 0.0.0.0
+      DATABASE_URL: jdbc:postgresql://postgres:5432/specdrift
+      SPECDRIFT_ROOT: /app
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-change-me}
+    ports: ["8080:8080"]
+
+  web:
+    build:
+      context: web
+      dockerfile: ../docker/web.Dockerfile
+      args:
+        SPECDRIFT_API: http://service:8080
+    depends_on: [service]
+    ports: ["3000:3000"]

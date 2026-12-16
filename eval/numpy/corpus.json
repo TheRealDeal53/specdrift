@@ -1,0 +1,7 @@
+{
+ "library": "numpy",
+ "version": "1.26.4",
+ "modules": 40,
+ "docstrings": 1062,
+ "statements": 6729
+}

@@ -1,0 +1,21 @@
+{
+  "_about": "Hand-reviewed expected verdicts for the tabula 1.0 -> 2.0 fixture. Used by tests to check the classifier, independent of what the engine reports.",
+  "getting-started.md#L9": "PASS",
+  "getting-started.md#L21": "BROKEN",
+  "getting-started.md#L35": "BROKEN",
+  "getting-started.md#L44": "PASS",
+  "getting-started.md#L55": "BROKEN",
+  "getting-started.md#L66": "BROKEN",
+  "getting-started.md#L77": "PASS",
+  "statistics.md#L7": "BEHAVIOR_CHANGE",
+  "statistics.md#L15": "BEHAVIOR_CHANGE",
+  "statistics.md#L24": "PASS",
+  "statistics.md#L34": "FLAKY",
+  "statistics.md#L43": "PASS",
+  "statistics.md#L54": "ENV_FAILURE",
+  "statistics.md#L64": "PASS",
+  "combining.md#L7": "BROKEN",
+  "combining.md#L20": "BROKEN",
+  "combining.md#L34": "BROKEN",
+  "combining.md#L47": "PASS"
+}

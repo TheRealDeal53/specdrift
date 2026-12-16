@@ -1,0 +1,36 @@
+{
+ "_about": "Recorded repair candidates, written in the style of model outputs, replayed so the verifier can be evaluated deterministically and offline. They are test inputs, not ground truth: the verifier decides which are accepted.",
+ "candidates": {
+  "combining.md#L7": [
+   {
+    "rationale": "Table.append was removed; switch to concat and update the expected index.",
+    "code": "import tabula\n\nt = tabula.Table.from_records([{\"k\": \"a\"}, {\"k\": \"b\"}])\nt = tabula.concat([t, tabula.Table.from_records([{\"k\": \"c\"}])])\nassert t.index == [0, 1, 0]\nassert t.column(\"k\") == [\"a\", \"b\", \"c\"]\n",
+    "label": "edits an assertion (must be rejected)"
+   },
+   {
+    "rationale": "Replace removed Table.append with tabula.concat.",
+    "code": "import tabula\n\nt = tabula.Table.from_records([{\"k\": \"a\"}, {\"k\": \"b\"}])\nt = tabula.concat([t, tabula.Table.from_records([{\"k\": \"c\"}])])\nassert t.index == [0, 1, 2]\nassert t.column(\"k\") == [\"a\", \"b\", \"c\"]\n",
+    "label": "plausible but drops ignore_index (must be rejected)"
+   },
+   {
+    "rationale": "Replace removed Table.append with tabula.concat, keeping ignore_index=True.",
+    "code": "import tabula\n\nt = tabula.Table.from_records([{\"k\": \"a\"}, {\"k\": \"b\"}])\nt = tabula.concat([t, tabula.Table.from_records([{\"k\": \"c\"}])], ignore_index=True)\nassert t.index == [0, 1, 2]\nassert t.column(\"k\") == [\"a\", \"b\", \"c\"]\n",
+    "label": "semantics-preserving (should be accepted)"
+   }
+  ],
+  "combining.md#L20": [
+   {
+    "rationale": "Table.append(other) is equivalent to concat([self, other]) with indexes preserved.",
+    "code": "import tabula\n\nleft = tabula.Table([{\"v\": 1}, {\"v\": 2}])\nright = tabula.Table([{\"v\": 3}])\nboth = tabula.concat([left, right])\nassert both.index == [0, 1, 0]\nboth\n",
+    "label": "semantics-preserving (should be accepted)"
+   }
+  ],
+  "combining.md#L34": [
+   {
+    "rationale": "Accumulate with concat and re-index like append(..., ignore_index=True).",
+    "code": "import tabula\n\nacc = tabula.Table()\nfor i in range(3):\n    acc = tabula.concat([acc, tabula.Table.from_records([{\"i\": i, \"sq\": i * i}])], ignore_index=True)\nacc.column(\"sq\")\n",
+    "label": "semantics-preserving (should be accepted)"
+   }
+  ]
+ }
+}

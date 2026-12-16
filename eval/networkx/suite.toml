@@ -1,0 +1,25 @@
+# networkx 2.8 -> 3.0 (numpy and scipy held fixed so only networkx changes).
+[suite]
+name = "networkx 2.8.8 -> 3.0"
+library = "networkx"
+docs = ["docs"]
+
+[corpus]
+prelude = ["import networkx as nx"]
+
+[old]
+python = "python3.12"
+requirements = ["networkx==2.8.8", "numpy==1.26.4", "scipy==1.13.1"]
+
+[new]
+python = "python3.12"
+requirements = ["networkx==3.0", "numpy==1.26.4", "scipy==1.13.1"]
+
+[execution]
+repeats = 2
+timeout_s = 20
+workers = 8
+ranker = "hybrid"
+
+[repair]
+enabled = true

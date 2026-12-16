@@ -1,0 +1,1936 @@
+{
+ "queries": 38,
+ "pool": 50,
+ "device": "mps",
+ "summary": {
+  "bm25": {
+   "ndcg10": 0.9115570328023711,
+   "recall10": 0.9517543859649122,
+   "by_lib": {
+    "networkx": 1.0,
+    "numpy": 0.8783661103033991,
+    "pandas": 0.812248903170642
+   }
+  },
+  "dense": {
+   "ndcg10": 0.6196457760963942,
+   "recall10": 0.756578947368421,
+   "by_lib": {
+    "networkx": 0.6316157393709042,
+    "numpy": 0.6507456790961796,
+    "pandas": 0.3333333333333333
+   }
+  },
+  "hybrid": {
+   "ndcg10": 0.8293795023538975,
+   "recall10": 0.9166666666666667,
+   "by_lib": {
+    "networkx": 0.8801338593037377,
+    "numpy": 0.8424390114889967,
+    "pandas": 0.5262391711854418
+   }
+  },
+  "ce_zero_shot": {
+   "ndcg10": 0.8797931067489079,
+   "recall10": 0.9342105263157895,
+   "by_lib": {
+    "networkx": 0.9429554063988107,
+    "numpy": 0.8588186749598168,
+    "pandas": 0.7879478851989953
+   }
+  },
+  "ce_full_ft": {
+   "ndcg10": 0.9176867138055577,
+   "recall10": 0.9736842105263158,
+   "by_lib": {
+    "networkx": 1.0,
+    "numpy": 0.8810968182381818,
+    "pandas": 0.8689561017110056
+   }
+  },
+  "ce_lora": {
+   "ndcg10": 0.8971594435175262,
+   "recall10": 0.9605263157894737,
+   "by_lib": {
+    "networkx": 0.9692441461309548,
+    "numpy": 0.8635511852583733,
+    "pandas": 0.8664839463839843
+   }
+  },
+  "bm25_ce_full_ft": {
+   "ndcg10": 0.92230617271458,
+   "recall10": 0.9736842105263158,
+   "by_lib": {
+    "networkx": 1.0,
+    "numpy": 0.8882622628288005,
+    "pandas": 0.8725341726972111
+   }
+  },
+  "bm25_ce_lora": {
+   "ndcg10": 0.9105943253995913,
+   "recall10": 0.9736842105263158,
+   "by_lib": {
+    "networkx": 0.9692441461309548,
+    "numpy": 0.8857479466287417,
+    "pandas": 0.8664839463839843
+   }
+  }
+ },
+ "rerank_latency_ms": {
+  "p50": 271.7367914956412,
+  "p95": 302.5801704970945
+ },
+ "params": {
+  "full": {
+   "trainable": 22713601,
+   "total": 22713601
+  },
+  "lora": {
+   "trainable": 74113,
+   "total": 22787714
+  }
+ },
+ "lora_vs_full_ndcg": 0.9776315054154954,
+ "rows": {
+  "bm25": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.29974902891424016,
+    "recall10": 0.5
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.6039848603939605,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.6052602440527057,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.6934264036172708,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.4367467095119258,
+    "recall10": 0.6666666666666666
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   }
+  ],
+  "dense": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 0.43067655807339306,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 0.5,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 0.38685280723454163,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8318724637288826,
+    "recall10": 0.75
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 0.43067655807339306,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 0.3562071871080222,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 0.45560514958746035,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   }
+  ],
+  "hybrid": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 0.43067655807339306,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 0.5,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.6105858728157117,
+    "recall10": 0.5
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8932547230000344,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.4415801103577823,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.43067655807339306,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.1480409554829326,
+    "recall10": 0.3333333333333333
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 0.43067655807339306,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   }
+  ],
+  "ce_zero_shot": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 0.31546487678572877,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.7842445813931346,
+    "recall10": 0.8333333333333334
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8773497378596238,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.5912352048230277,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.5,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.4441228664487979,
+    "recall10": 0.6666666666666666
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 0.9197207891481876,
+    "recall10": 1.0
+   }
+  ],
+  "ce_full_ft": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.9147029315959612,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8899603164338973,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.6052602440527057,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.46845052016107697,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.38685280723454163,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.6871475159848289,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 0.9197207891481876,
+    "recall10": 1.0
+   }
+  ],
+  "ce_lora": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.8980061802949083,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8899603164338973,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.21840743681816419,
+    "recall10": 0.5
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.46845052016107697,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.38685280723454163,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.6797310500037655,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 0.9197207891481876,
+    "recall10": 1.0
+   }
+  ],
+  "bm25_ce_full_ft": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.9147029315959612,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8899603164338973,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.6240505200038379,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.5706417189553201,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.43067655807339306,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.6978817289434457,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 0.9197207891481876,
+    "recall10": 1.0
+   }
+  ],
+  "bm25_ce_lora": [
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.OrderedMultiGraph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.from_scipy_sparse_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.hits_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.make_small_graph",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_numpy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.pagerank_scipy",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_matrix",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_numpy_recarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.to_scipy_sparse_matrix",
+    "ndcg10": 0.6309297535714575,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.utils.to_tuple",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "networkx",
+    "q": "networkx:networkx.write_gpickle",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.Inf",
+    "ndcg10": 0.0,
+    "recall10": 0.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.NINF",
+    "ndcg10": 0.9103349017299519,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.RankWarning",
+    "ndcg10": 0.8899603164338973,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.asfarray",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.byte_bounds",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.compare_chararrays",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.deprecate",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.disp",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.find_common_type",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.format_parser",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.itemset",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.generic.newbyteorder",
+    "ndcg10": 0.5012658353418871,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.geterrobj",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubclass_",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.issubsctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.mat",
+    "ndcg10": 0.5706417189553201,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.maximum_sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.msort",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.obj2sctype",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_numeric_ops",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.set_string_function",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "numpy",
+    "q": "numpy:numpy.who",
+    "ndcg10": 0.5,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.Index.fillna",
+    "ndcg10": 0.6797310500037655,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.frame.NDFrame.first",
+    "ndcg10": 1.0,
+    "recall10": 1.0
+   },
+   {
+    "lib": "pandas",
+    "q": "pandas:pandas.core.generic.Tick.is_anchored",
+    "ndcg10": 0.9197207891481876,
+    "recall10": 1.0
+   }
+  ]
+ }
+}

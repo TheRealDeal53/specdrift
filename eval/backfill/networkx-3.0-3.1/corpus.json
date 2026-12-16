@@ -1,0 +1,7 @@
+{
+ "library": "networkx",
+ "version": "3.0",
+ "modules": 180,
+ "docstrings": 609,
+ "statements": 3824
+}

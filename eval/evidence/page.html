@@ -1,0 +1,599 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.sd { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 1180px; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.sd h1.sd-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.15; margin: 0 0 var(--cds-gap-sm); }
+.sd h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.sd p { margin: 0; line-height: 1.55; }
+.sd-lede { font-size: var(--cds-font-size-body); max-width: 72ch; }
+.sd-lede b { font-variant-numeric: tabular-nums; }
+.sd-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sd-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.sd-intro { max-width: 78ch; color: var(--color-fg-muted); }
+.sd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+.sd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.sd-tile { display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+.sd-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sd-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sd-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.sd-tile-note b { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+.sd-scroll { overflow: auto; }
+.sd-scroll-tall { max-height: 620px; }
+.sd-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.sd-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; position: sticky; top: 0; background: var(--color-panel); }
+.sd-table td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.sd-table .sd-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sd-table td.sd-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.sd-table tr.sd-click { cursor: pointer; }
+.sd-table tr.sd-click:hover td { background: var(--color-bg); }
+.sd-table tr.sd-strong td { font-weight: var(--cds-font-weight-medium); }
+.sd-detail td { background: var(--color-bg); }
+.sd-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; border: 1px solid var(--color-border-line); }
+.sd-pill.sd-broken { color: var(--color-bad); border-color: var(--color-bad); }
+.sd-pill.sd-changed { color: var(--color-warn); border-color: var(--color-warn); }
+.sd-pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); margin: 0; max-height: 360px; overflow: auto; }
+.sd-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); padding: var(--cds-pad-sm) 0; }
+.sd-detail-grid h3 { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; color: var(--color-fg-muted); }
+.sd-add { color: var(--color-ok); }
+.sd-del { color: var(--color-bad); }
+.sd-hunk { color: var(--color-fg-muted); }
+.sd-repairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.sd-repair { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.sd-repair-head { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: baseline; justify-content: space-between; }
+.sd-repair-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.sd-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.sd-search { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-bg); color: var(--color-fg); min-width: 200px; flex: 1 1 200px; }
+.sd-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.sd-seg button { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border: 0; background: transparent; color: var(--color-fg-muted); cursor: pointer; }
+.sd-seg button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.sd-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sd-sw { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
+.sd-sw-dash { background: repeating-linear-gradient(90deg, var(--cds-chart-muted) 0 4px, transparent 4px 7px) !important; }
+.sd-curves { display: flex; flex-wrap: wrap; gap: 16px; min-height: 270px; }
+.sd-mini { position: relative; }
+.sd-mini-title { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.sd-mini svg { display: block; overflow: visible; }
+.sd-mini .sd-grid line { stroke: var(--cds-chart-grid); }
+.sd-mini .sd-axis path, .sd-mini .sd-axis line { stroke: var(--cds-chart-axis); }
+.sd-mini .sd-axis text, .sd-mini .sd-axlabel, .sd-mini .sd-reftext { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.sd-mini .sd-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+.sd-mini .sd-hover { stroke: var(--cds-chart-axis); }
+.sd-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: 12px; min-width: 180px; }
+.sd-tip-h { color: var(--cds-text-secondary); margin-bottom: 4px; }
+.sd-tip-row { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.sd-table td.sd-nw { white-space: nowrap; }
+.sd-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: var(--cds-gap-md); }
+.sd-caveats { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; max-width: 85ch; }
+.sd details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.sd details > div { margin-top: var(--cds-gap-sm); display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 85ch; }
+.sd-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="sd">
+  <header id="top" class="sd-section">
+    <h1 class="sd-title">SpecDrift on numpy, pandas and networkx</h1>
+    <p class="sd-lede" id="takeaway">Every docstring example in three libraries, <b data-draw="t-examples" data-source="totals" data-field="examples" data-row="0" class="dash-skeleton">—</b> in all, was run in a sandbox against the library's next major release. The new releases crashed <b data-draw="t-broken" data-source="totals" data-field="broken" data-row="0" class="dash-skeleton">—</b> examples and changed the output of <b data-draw="t-changed" data-source="totals" data-field="behavior_change" data-row="0" class="dash-skeleton">—</b> more. Running examples in SpecDrift's order found 90% of the crashes after <b data-draw="r-es90" data-source="rank_mean" data-field="exec_pct_90" data-where="key=broken|exact-symbol" class="dash-skeleton">—</b> of the runs, against <b data-draw="r-rand90" data-source="rank_mean" data-field="exec_pct_90" data-where="key=broken|random" class="dash-skeleton">—</b> in random order.</p>
+    <p class="sd-muted">Measured 2026-12-13 on an Apple M4 laptop with 8 workers. No example was written or picked by hand: the corpus is every <code>&gt;&gt;&gt;</code> docstring example in each library's public modules. Open Sources beside the page to see the data file and the script behind any number.</p>
+  </header>
+
+  <section class="sd-tiles" id="headline">
+    <div class="sd-card sd-tile" id="tile-examples" data-embeddable>
+      <div class="sd-tile-label">Upstream examples executed</div>
+      <div class="sd-big dash-skeleton" data-draw="t-examples" data-source="totals" data-field="examples" data-row="0">—</div>
+      <div class="sd-tile-note"><b data-draw="t-statements" data-source="totals" data-field="statements" data-row="0" class="dash-skeleton">—</b> statements; <b data-draw="t-executions" data-source="totals" data-field="executions" data-row="0" class="dash-skeleton">—</b> sandboxed runs (each example twice per release)</div>
+    </div>
+    <div class="sd-card sd-tile" id="tile-broken" data-embeddable>
+      <div class="sd-tile-label">Crashes on the new release</div>
+      <div class="sd-big dash-skeleton" data-draw="t-broken" data-source="totals" data-field="broken" data-row="0">—</div>
+      <div class="sd-tile-note">ran cleanly on the old release, raises on the new one</div>
+    </div>
+    <div class="sd-card sd-tile" id="tile-changed" data-embeddable>
+      <div class="sd-tile-label">Real output changes</div>
+      <div class="sd-big dash-skeleton" data-draw="t-changed" data-source="totals" data-field="behavior_change" data-row="0">—</div>
+      <div class="sd-tile-note">plus <b data-draw="t-cosmetic" data-source="totals" data-field="cosmetic" data-row="0" class="dash-skeleton">—</b> formatting-only changes and <b data-draw="t-flaky" data-source="totals" data-field="flaky" data-row="0" class="dash-skeleton">—</b> flaky examples, kept out of this count</div>
+    </div>
+    <div class="sd-card sd-tile" id="tile-repairs" data-embeddable>
+      <div class="sd-tile-label">Crashes with a verified repair</div>
+      <div class="sd-big dash-skeleton" data-draw="t-repairs" data-source="totals" data-field="verified_repairs" data-row="0">—</div>
+      <div class="sd-tile-note">of <b data-draw="t-broken" data-source="totals" data-field="broken" data-row="0" class="dash-skeleton">—</b> crashes; every diff checked by hand, all correct</div>
+    </div>
+    <div class="sd-card sd-tile" id="tile-order" data-embeddable>
+      <div class="sd-tile-label">Examples run to find 90% of crashes</div>
+      <div class="sd-big dash-skeleton" data-draw="r-es90" data-source="rank_mean" data-field="exec_pct_90" data-where="key=broken|exact-symbol">—</div>
+      <div class="sd-tile-note">in SpecDrift's order, against <b data-draw="r-rand90" data-source="rank_mean" data-field="exec_pct_90" data-where="key=broken|random" class="dash-skeleton">—</b> in random order (mean over 3 held-out libraries)</div>
+    </div>
+  </section>
+
+  <section class="sd-section" id="per-release">
+    <h2>What each release broke</h2>
+    <p class="sd-intro">Each example ran twice on each release. An example that differs between its own two runs is flaky; one that fails on the old release too is an environment or pre-existing failure. A formatting-only change is one where the output differs only in scalar repr (NumPy 2 prints <code>np.float64(1.5)</code> where 1.x printed <code>1.5</code>) or in float rounding noise.</p>
+    <div class="sd-card sd-scroll" data-embeddable id="per-release-table">
+      <table class="sd-table" data-source="libraries" data-row-key="release_pair">
+        <thead><tr>
+          <th data-field="release_pair">Release pair</th>
+          <th data-field="examples" class="sd-n">Examples</th>
+          <th data-field="api_changes" class="sd-n">API changes</th>
+          <th data-field="broken" class="sd-n">Crashes</th>
+          <th data-field="behavior_change" class="sd-n">Output changes</th>
+          <th data-field="cosmetic" class="sd-n">Formatting only</th>
+          <th data-field="flaky" class="sd-n">Flaky</th>
+          <th data-field="env_or_preexisting" class="sd-n">Env / pre-existing</th>
+          <th data-field="passed" class="sd-n">Unaffected</th>
+          <th data-field="verified_repairs" class="sd-n">Verified repairs</th>
+          <th data-field="cold_scan_seconds" class="sd-n">Cold scan (s)</th>
+          <th data-field="executions_per_hour" class="sd-n">Runs / hour</th>
+        </tr></thead>
+        <tbody data-draw="libtable"></tbody>
+      </table>
+    </div>
+    <p class="sd-muted">pandas' output changes are dominated by two intentional pandas 3 defaults: the new <code>str</code> dtype and microsecond datetime resolution. A re-scan with unchanged inputs replays from the execution cache in 0 s.</p>
+  </section>
+
+  <section class="sd-section" id="run-order">
+    <h2>Which examples to run first</h2>
+    <p class="sd-intro">Each library is held out in turn. The rankers order its examples before anything runs; the lines show how many of the regressions the full run found have been reached after running each share of the examples. Higher and further left is better. The learned ranker is trained only on the other two libraries.</p>
+    <div class="sd-controls">
+      <div class="sd-seg" role="group" aria-label="Which regressions">
+        <button type="button" data-label="broken" aria-pressed="true">Crashes</button>
+        <button type="button" data-label="regression" aria-pressed="false">Crashes and output changes</button>
+      </div>
+      <div class="sd-legend" aria-hidden="true">
+        <span><i class="sd-sw" data-swatch="0"></i>Exact symbol, severity-weighted</span>
+        <span><i class="sd-sw" data-swatch="1"></i>Hybrid (symbol + BM25 + dense, RRF)</span>
+        <span><i class="sd-sw" data-swatch="2"></i>Learned (logistic)</span>
+        <span><i class="sd-sw sd-sw-dash"></i>Random order (20 seeds)</span>
+      </div>
+    </div>
+    <div class="sd-card" id="curves-card" data-embeddable>
+      <div class="sd-curves" data-draw="curves" data-source="curves"></div>
+    </div>
+    <div class="sd-cols">
+      <div class="sd-card sd-scroll" id="rank-mean-card" data-embeddable>
+        <h2>Mean over held-out libraries</h2>
+        <table class="sd-table" data-source="rank_mean" data-row-key="key">
+          <thead><tr><th data-field="ranker">Ranker</th><th data-field="exec_pct_90" class="sd-n">Run for 90%</th><th data-field="exec_pct_95" class="sd-n">Run for 95%</th><th data-field="ap" class="sd-n">Avg. precision</th></tr></thead>
+          <tbody data-draw="rankmean"></tbody>
+        </table>
+      </div>
+      <div class="sd-card sd-scroll" id="rank-lib-card" data-embeddable>
+        <h2>Per held-out library</h2>
+        <table class="sd-table" data-source="ranking" data-row-key="key">
+          <thead><tr><th data-field="library">Library</th><th data-field="ranker">Ranker</th><th data-field="relevant" class="sd-n">Found by full run</th><th data-field="exec_pct_90" class="sd-n">Run for 90%</th><th data-field="exec_pct_95" class="sd-n">Run for 95%</th><th data-field="ap" class="sd-n">Avg. precision</th></tr></thead>
+          <tbody data-draw="ranktable"></tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="sd-caveats sd-muted">
+      <li>The severity weights (removed &gt; signature &gt; return or kind &gt; deprecated &gt; docstring) are fixed by hand, not fitted, but they were added after an unweighted count ranked numpy poorly.</li>
+      <li>pandas crashes rank little better than random: they come from methods removed on objects the static resolver cannot type, such as <code>df.groupby(...).fillna</code>.</li>
+      <li>The learned ranker is not better overall: three libraries are too little training data.</li>
+    </ul>
+  </section>
+
+  <section class="sd-section" id="resolver">
+    <h2>Symbol resolver vs name grep</h2>
+    <p class="sd-intro">Which examples each method ties to a changed API, and how many of those actually regressed. The resolver follows imports, aliases and attribute chains; grep matches the changed name anywhere in the example. Neither dominates: the resolver flags fewer examples with higher precision, and grep catches more pandas crashes.</p>
+    <div class="sd-card sd-scroll" id="resolver-card" data-embeddable>
+      <table class="sd-table" data-source="linkage" data-row-key="key">
+        <thead><tr><th data-field="library">Library</th><th data-field="method">Method</th><th data-field="flagged" class="sd-n">Examples flagged</th><th data-field="precision_pct" class="sd-n">Of those, regressed</th><th data-field="crash_recall_pct" class="sd-n">Crashes caught</th></tr></thead>
+        <tbody data-draw="linktable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sd-section" id="repairs">
+    <h2>Every verified repair</h2>
+    <p class="sd-intro">A repair is verified only if every assertion is unchanged, it runs on the new release, and it reproduces the old release's output (allowing the same formatting-only differences as above). An example with no assertion, output or value gives nothing to compare, so a repair of it is never verified. The repair rules were improved while looking at these crashes, so this is a development-set rate, not a held-out one. The LLM repair proposer was not run.</p>
+    <div class="sd-repairs" data-draw="repairs" data-source="repairs"></div>
+  </section>
+
+  <section class="sd-section" id="regressions">
+    <h2>Every regression</h2>
+    <p class="sd-intro">All crashes and output changes. Select a row to see the example's code and what each release produced.</p>
+    <div class="sd-controls">
+      <select class="dash-select" aria-label="Library" data-filter="lib">
+        <option value="">All libraries</option>
+        <option value="networkx">networkx</option>
+        <option value="numpy">numpy</option>
+        <option value="pandas">pandas</option>
+      </select>
+      <select class="dash-select" aria-label="Kind" data-filter="kind">
+        <option value="">Crashes and output changes</option>
+        <option value="BROKEN">Crashes</option>
+        <option value="BEHAVIOR_CHANGE">Output changes</option>
+      </select>
+      <select class="dash-select" aria-label="Cause" data-filter="cat" data-draw="reg-cat" data-source="regressions"></select>
+      <input class="sd-search" type="search" placeholder="Search example, error or output" aria-label="Search regressions" data-filter="q">
+      <span class="sd-muted">Showing <span data-draw="reg-count" data-source="regressions">—</span></span>
+    </div>
+    <div class="sd-card sd-scroll sd-scroll-tall" id="regressions-card">
+      <table class="sd-table" data-source="regressions" data-row-key="id">
+        <thead><tr><th data-field="id">Example</th><th data-field="kind">Kind</th><th data-field="category">Cause</th><th data-field="reason">What changed</th></tr></thead>
+        <tbody data-draw="regtable" data-fetchpriority="low"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sd-section" id="audit">
+    <h2>Precision audit</h2>
+    <p class="sd-intro">40 regressions drawn at random (seed 20261213) from all of them, each judged on whether the example's observable behaviour really differs between the releases. <strong>This audit was done by Claude, an AI assistant, reading each example and both outputs; it is not an independent human review.</strong> <span data-draw="audit-sum" data-source="audit">—</span></p>
+    <div class="sd-card sd-scroll sd-scroll-tall" id="audit-card">
+      <table class="sd-table" data-source="audit" data-row-key="id">
+        <thead><tr><th data-field="id">Example</th><th data-field="kind">Kind</th><th data-field="category">Cause</th><th data-field="genuine">Genuine</th></tr></thead>
+        <tbody data-draw="audittable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>Method, what is not claimed, and how to reproduce</summary>
+    <div>
+      <p>Corpus: every docstring example (<code>&gt;&gt;&gt;</code> session) in each library's public modules, collected from the old release. One docstring is one example; examples marked <code>+SKIP</code> are dropped; the import the docs assume (<code>import numpy as np</code>, …) is prepended. Release pairs: networkx 2.8.8 → 3.0, numpy 1.26.4 → 2.0.2, pandas 2.3.3 → 3.0.6, all on Python 3.12 with pinned virtualenvs.</p>
+      <p>Verdicts: crash = ran on the old release and raises on the new one; output change = runs on both and a printed line or top-level value differs; flaky = differs between two runs on one release; formatting only = differs only by scalar repr or float noise (relative 1e-6, absolute 1e-9).</p>
+      <p>Not claimed: an LLM repair acceptance rate or cost (never run), held-out repair performance, a human-reviewed precision figure, or any number from the small fixture library used in the test suite.</p>
+      <pre class="sd-pre">engine/.venv/bin/specdrift corpus --config eval/numpy/suite.toml
+engine/.venv/bin/specdrift scan --config eval/numpy/suite.toml --out eval/numpy/report.json
+engine/.venv/bin/specdrift ltr --configs eval/networkx/suite.toml eval/numpy/suite.toml eval/pandas/suite.toml --out eval/results
+engine/.venv/bin/python eval/analyze.py
+engine/.venv/bin/python eval/build_evidence.py</pre>
+    </div>
+  </details>
+</div>
+
+<script>
+dash.calc('totals', {
+  title: 'Totals across the three libraries',
+  description: 'Sums of the per-release counts.',
+  inputs: ['libraries'],
+  fn: (libraries) => {
+    const sum = (k) => libraries.reduce((a, r) => a + Number(r[k]), 0);
+    return [{examples: sum('examples'), statements: sum('statements'), executions: sum('executions'),
+      broken: sum('broken'), behavior_change: sum('behavior_change'), cosmetic: sum('cosmetic'),
+      flaky: sum('flaky'), verified_repairs: sum('verified_repairs')}];
+  },
+});
+dash.calc('rank_mean', {
+  title: 'Run-order results, mean over held-out libraries',
+  description: 'Each ranker\u2019s share of examples run before 90% and 95% of regressions were found, averaged over the three held-out libraries.',
+  inputs: ['ranking'],
+  fn: (ranking) => {
+    const groups = {};
+    for (const r of ranking) (groups[r.label + '|' + r.ranker] ??= []).push(r);
+    const mean = (rs, k) => rs.reduce((a, r) => a + Number(r[k]), 0) / rs.length;
+    return Object.entries(groups).map(([key, rs]) => ({key, label: rs[0].label, ranker: rs[0].ranker,
+      exec_pct_90: Math.round(100 * mean(rs, 'exec_share_90')),
+      exec_pct_95: Math.round(100 * mean(rs, 'exec_share_95')),
+      ap: Math.round(1000 * mean(rs, 'ap')) / 1000}));
+  },
+});
+</script>
+
+<script>
+window.SD = window.SD || {label: 'broken', lib: '', kind: '', cat: '', q: '', open: new Set()};
+window.SD_RANKERS = [['exact-symbol', 'Exact symbol, severity-weighted', 0], ['hybrid', 'Hybrid (RRF)', 1], ['learned', 'Learned (logistic)', 2], ['random', 'Random order', null]];
+window.SD_NAMES = {'random': 'Random order', 'exact-symbol': 'Exact symbol, severity-weighted', 'bm25': 'BM25', 'dense': 'Dense (hashing encoder)', 'hybrid': 'Hybrid (RRF)', 'learned': 'Learned (logistic)'};
+window.sdState = (el, id) => {
+  const d = dash.data(id);
+  if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+  return d.status === 'ok' ? d.data : null;
+};
+window.sdFailRow = (tbody, id, cols) => {
+  const st = dash.data(id).status;
+  tbody.replaceChildren();
+  if (st === 'error') {
+    const tr = document.createElement('tr'); const td = document.createElement('td');
+    td.colSpan = cols; td.className = 'sd-fail'; td.textContent = 'This table did not load.';
+    tr.append(td); tbody.append(tr);
+  }
+};
+window.sdCell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.append(td); return td; };
+window.sdPill = (kind) => { const s = document.createElement('span'); s.className = 'sd-pill ' + (kind === 'BROKEN' ? 'sd-broken' : 'sd-changed'); s.textContent = kind === 'BROKEN' ? 'crash' : 'output change'; return s; };
+
+for (const s of document.querySelectorAll('[data-swatch]')) s.style.background = dash.colors[Number(s.dataset.swatch)];
+for (const b of document.querySelectorAll('.sd-seg button[data-label]')) {
+  b.addEventListener('click', () => {
+    window.SD.label = b.dataset.label;
+    for (const o of document.querySelectorAll('.sd-seg button[data-label]')) o.setAttribute('aria-pressed', String(o === b));
+    dash.draw('curves'); dash.draw('ranktable'); dash.draw('rankmean');
+  });
+}
+for (const c of document.querySelectorAll('[data-filter]')) {
+  c.addEventListener(c.tagName === 'INPUT' ? 'input' : 'change', () => {
+    window.SD[c.dataset.filter] = c.value.trim();
+    dash.draw('regtable'); dash.draw('reg-count');
+  });
+}
+
+const fmt = d3.format(',');
+const NUMS = {
+  't-examples': ['totals', (r) => fmt(r[0].examples)],
+  't-statements': ['totals', (r) => fmt(r[0].statements)],
+  't-executions': ['totals', (r) => fmt(r[0].executions)],
+  't-broken': ['totals', (r) => fmt(r[0].broken)],
+  't-changed': ['totals', (r) => fmt(r[0].behavior_change)],
+  't-cosmetic': ['totals', (r) => fmt(r[0].cosmetic)],
+  't-flaky': ['totals', (r) => fmt(r[0].flaky)],
+  't-repairs': ['totals', (r) => fmt(r[0].verified_repairs)],
+  'r-es90': ['rank_mean', (r) => r.find((x) => x.key === 'broken|exact-symbol').exec_pct_90 + '%'],
+  'r-rand90': ['rank_mean', (r) => r.find((x) => x.key === 'broken|random').exec_pct_90 + '%'],
+};
+for (const [name, [src, f]] of Object.entries(NUMS)) {
+  dash.draw(name, (el) => {
+    const rows = window.sdState(el, src);
+    el.textContent = rows && rows.length ? f(rows) : '—';
+  });
+}
+
+dash.draw('libtable', (tbody) => {
+  const rows = window.sdState(tbody, 'libraries');
+  if (!rows) return window.sdFailRow(tbody, 'libraries', 12);
+  tbody.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    window.sdCell(tr, r.release_pair, 'sd-nw');
+    for (const k of ['examples', 'api_changes', 'broken', 'behavior_change', 'cosmetic', 'flaky', 'env_or_preexisting', 'passed', 'verified_repairs']) window.sdCell(tr, fmt(r[k]), 'sd-n');
+    window.sdCell(tr, d3.format('.0f')(r.cold_scan_seconds), 'sd-n');
+    window.sdCell(tr, fmt(r.executions_per_hour), 'sd-n');
+    tbody.append(tr);
+  }
+});
+
+dash.draw('rankmean', (tbody) => {
+  const rows = window.sdState(tbody, 'rank_mean');
+  if (!rows) return window.sdFailRow(tbody, 'rank_mean', 4);
+  tbody.replaceChildren();
+  const order = ['exact-symbol', 'hybrid', 'learned', 'bm25', 'dense', 'random'];
+  for (const rk of order) {
+    const r = rows.find((x) => x.label === window.SD.label && x.ranker === rk);
+    if (!r) continue;
+    const tr = document.createElement('tr'); tr.dataset.key = r.key;
+    if (rk === 'exact-symbol') tr.className = 'sd-strong';
+    window.sdCell(tr, window.SD_NAMES[rk], 'sd-nw');
+    window.sdCell(tr, r.exec_pct_90 + '%', 'sd-n');
+    window.sdCell(tr, r.exec_pct_95 + '%', 'sd-n');
+    window.sdCell(tr, d3.format('.3f')(r.ap), 'sd-n');
+    tbody.append(tr);
+  }
+});
+
+dash.draw('ranktable', (tbody) => {
+  const rows = window.sdState(tbody, 'ranking');
+  if (!rows) return window.sdFailRow(tbody, 'ranking', 6);
+  tbody.replaceChildren();
+  const order = ['exact-symbol', 'hybrid', 'learned', 'bm25', 'dense', 'random'];
+  for (const lib of ['networkx', 'numpy', 'pandas']) {
+    for (const rk of order) {
+      const r = rows.find((x) => x.library === lib && x.label === window.SD.label && x.ranker === rk);
+      if (!r) continue;
+      const tr = document.createElement('tr'); tr.dataset.key = r.key;
+      window.sdCell(tr, r.library);
+      window.sdCell(tr, window.SD_NAMES[rk], 'sd-nw');
+      window.sdCell(tr, fmt(r.relevant), 'sd-n');
+      window.sdCell(tr, r.exec_pct_90 + '%', 'sd-n');
+      window.sdCell(tr, r.exec_pct_95 + '%', 'sd-n');
+      window.sdCell(tr, d3.format('.3f')(r.ap), 'sd-n');
+      tbody.append(tr);
+    }
+  }
+});
+
+dash.draw('linktable', (tbody) => {
+  const rows = window.sdState(tbody, 'linkage');
+  if (!rows) return window.sdFailRow(tbody, 'linkage', 5);
+  tbody.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr'); tr.dataset.key = r.key;
+    window.sdCell(tr, r.library);
+    window.sdCell(tr, r.method);
+    window.sdCell(tr, fmt(r.flagged), 'sd-n');
+    window.sdCell(tr, r.precision_pct + '%', 'sd-n');
+    window.sdCell(tr, r.crash_recall_pct + '%', 'sd-n');
+    tbody.append(tr);
+  }
+});
+</script>
+
+<script>
+dash.draw('curves', (el) => {
+  const d = dash.data('curves');
+  if (d.status !== 'ok') {
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const p = document.createElement('p');
+    p.className = d.status === 'error' ? 'sd-fail' : 'sd-muted';
+    p.textContent = d.status === 'error' ? 'The recall curves did not load.' : '—';
+    el.append(p);
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  const S = window.SD;
+  const rows = d.data.filter((r) => r.label === S.label);
+  el.replaceChildren();
+  const W = el.clientWidth || 900;
+  const cols = W >= 820 ? 3 : 1;
+  const cw = Math.floor((W - 16 * (cols - 1)) / cols);
+  const H = 250, m = {t: 10, r: 52, b: 36, l: 42};
+  const pct = d3.format('.0%');
+  const libs = [['networkx', 'networkx 2.8.8 \u2192 3.0'], ['numpy', 'numpy 1.26.4 \u2192 2.0.2'], ['pandas', 'pandas 2.3.3 \u2192 3.0.6']];
+  const what = S.label === 'broken' ? 'crashes' : 'regressions';
+  for (const [lib, title] of libs) {
+    const box = document.createElement('div');
+    box.className = 'sd-mini';
+    box.style.width = cw + 'px';
+    const h = document.createElement('div');
+    h.className = 'sd-mini-title';
+    h.textContent = title;
+    box.append(h);
+    el.append(box);
+    const x = d3.scaleLinear([0, 1], [m.l, cw - m.r]);
+    const y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
+    const svg = d3.select(box).append('svg').attr('width', cw).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Share of ${what} found against share of examples run, ${title}`);
+    svg.append('g').attr('class', 'sd-grid').selectAll('line').data([0.25, 0.5, 0.75, 1]).join('line')
+      .attr('x1', m.l).attr('x2', cw - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+    svg.append('g').attr('class', 'sd-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([0, 0.25, 0.5, 0.75, 1]).tickFormat(pct));
+    svg.append('g').attr('class', 'sd-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 0.5, 1]).tickFormat(pct));
+    svg.append('line').attr('class', 'sd-ref').attr('x1', m.l).attr('x2', cw - m.r).attr('y1', y(0.9)).attr('y2', y(0.9));
+    svg.append('text').attr('class', 'sd-reftext').attr('x', cw - m.r + 6).attr('y', y(0.9) + 4).attr('text-anchor', 'start').text('90%');
+    svg.append('text').attr('class', 'sd-axlabel').attr('x', (m.l + cw - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('share of examples run');
+    const line = d3.line().x((p) => x(p.share_run)).y((p) => y(p.recall));
+    for (const [rk, , ci] of [...window.SD_RANKERS].reverse()) {
+      const pts = rows.filter((r) => r.library === lib && r.ranker === rk).sort((a, b) => a.share_run - b.share_run);
+      svg.append('path').attr('fill', 'none').attr('d', line(pts))
+        .style('stroke', ci === null ? 'var(--cds-chart-muted)' : dash.colors[ci])
+        .style('stroke-width', rk === 'exact-symbol' ? 2.5 : 1.75)
+        .style('stroke-dasharray', ci === null ? '4 3' : null);
+    }
+    const tip = document.createElement('div');
+    tip.className = 'sd-tip';
+    tip.hidden = true;
+    box.append(tip);
+    const vline = svg.append('line').attr('class', 'sd-hover').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', cw - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const s = Math.max(0, Math.min(1, Math.round(x.invert(px) * 100) / 100));
+        vline.style('display', null).attr('x1', x(s)).attr('x2', x(s));
+        tip.replaceChildren();
+        const th = document.createElement('div');
+        th.className = 'sd-tip-h';
+        th.textContent = `After running ${Math.round(s * 100)}% of examples`;
+        tip.append(th);
+        for (const [rk, label, ci] of window.SD_RANKERS) {
+          const p = rows.find((r) => r.library === lib && r.ranker === rk && Math.abs(r.share_run - s) < 1e-9);
+          if (!p) continue;
+          const row = document.createElement('div');
+          row.className = 'sd-tip-row';
+          const sw = document.createElement('i');
+          sw.className = 'sd-sw' + (ci === null ? ' sd-sw-dash' : '');
+          if (ci !== null) sw.style.background = dash.colors[ci];
+          const t = document.createElement('span');
+          t.textContent = `${label}: ${Math.round(p.recall * 100)}% of ${what} found`;
+          row.append(sw, t);
+          tip.append(row);
+        }
+        tip.hidden = false;
+        const left = Math.min(x(s) + 12, cw - tip.offsetWidth - 4);
+        tip.style.left = Math.max(0, left) + 'px';
+        tip.style.top = '30px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; vline.style('display', 'none'); });
+  }
+});
+
+dash.draw('repairs', (el) => {
+  const rows = window.sdState(el, 'repairs');
+  el.replaceChildren();
+  if (!rows) {
+    if (dash.data('repairs').status === 'error') { const p = document.createElement('p'); p.className = 'sd-fail'; p.textContent = 'The repairs did not load.'; el.append(p); }
+    return;
+  }
+  for (const r of rows) {
+    const card = document.createElement('div');
+    card.className = 'sd-card sd-repair';
+    const head = document.createElement('div');
+    head.className = 'sd-repair-head';
+    const id = document.createElement('span'); id.className = 'sd-repair-id'; id.textContent = r.id;
+    const lib = document.createElement('span'); lib.className = 'sd-muted'; lib.textContent = r.library;
+    head.append(id, lib);
+    const change = document.createElement('div'); change.textContent = r.change;
+    const check = document.createElement('div'); check.className = 'sd-muted'; check.textContent = 'Verifier: ' + r.check;
+    const pre = document.createElement('pre'); pre.className = 'sd-pre';
+    for (const line of String(r.diff).split('\n')) {
+      const span = document.createElement('span');
+      if (line.startsWith('+') && !line.startsWith('+++')) span.className = 'sd-add';
+      else if (line.startsWith('-') && !line.startsWith('---')) span.className = 'sd-del';
+      else if (line.startsWith('@@') || line.startsWith('+++') || line.startsWith('---')) span.className = 'sd-hunk';
+      span.textContent = line + '\n';
+      pre.append(span);
+    }
+    card.append(head, change, check, pre);
+    el.append(card);
+  }
+});
+</script>
+
+<script>
+window.sdFilter = (rows) => {
+  const S = window.SD;
+  const q = S.q.toLowerCase();
+  return rows.filter((r) => (!S.lib || r.library === S.lib) && (!S.kind || r.kind === S.kind) && (!S.cat || r.category === S.cat)
+    && (!q || (r.id + ' ' + r.reason + ' ' + r.code).toLowerCase().includes(q)));
+};
+
+dash.draw('reg-cat', (sel) => {
+  const rows = window.sdState(sel, 'regressions') || [];
+  const cats = [...new Set(rows.map((r) => r.category))].sort();
+  sel.replaceChildren(new Option('All causes', ''), ...cats.map((c) => new Option(c, c)));
+  sel.value = window.SD.cat;
+});
+
+dash.draw('reg-count', (el) => {
+  const rows = window.sdState(el, 'regressions');
+  el.textContent = rows ? `${fmtN(window.sdFilter(rows).length)} of ${fmtN(rows.length)}` : '—';
+  function fmtN(n) { return d3.format(',')(n); }
+});
+
+dash.draw('regtable', (tbody) => {
+  const rows = window.sdState(tbody, 'regressions');
+  if (!rows) return window.sdFailRow(tbody, 'regressions', 4);
+  tbody.replaceChildren();
+  const S = window.SD;
+  for (const r of window.sdFilter(rows)) {
+    const tr = document.createElement('tr');
+    tr.className = 'sd-click';
+    tr.tabIndex = 0;
+    tr.setAttribute('aria-expanded', String(S.open.has(r.id)));
+    window.sdCell(tr, r.id, 'sd-id');
+    const k = document.createElement('td'); k.append(window.sdPill(r.kind)); tr.append(k);
+    window.sdCell(tr, r.category);
+    window.sdCell(tr, r.reason.length > 180 ? r.reason.slice(0, 180) + '\u2026' : r.reason);
+    const toggle = () => { if (S.open.has(r.id)) S.open.delete(r.id); else S.open.add(r.id); dash.draw('regtable'); };
+    tr.addEventListener('click', toggle);
+    tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
+    tbody.append(tr);
+    if (S.open.has(r.id)) {
+      const dtr = document.createElement('tr');
+      dtr.className = 'sd-detail';
+      const td = document.createElement('td');
+      td.colSpan = 4;
+      const grid = document.createElement('div');
+      grid.className = 'sd-detail-grid';
+      for (const [label, text] of [['Example code (prelude included)', r.code], ['Old release ' + '(' + r.library + ')', r.old_release], ['New release', r.new_release]]) {
+        const box = document.createElement('div');
+        const h = document.createElement('h3'); h.textContent = label;
+        const pre = document.createElement('pre'); pre.className = 'sd-pre'; pre.textContent = text;
+        box.append(h, pre);
+        grid.append(box);
+      }
+      td.append(grid);
+      dtr.append(td);
+      tbody.append(dtr);
+    }
+  }
+  if (!tbody.children.length) {
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 4; td.className = 'sd-muted';
+    td.textContent = 'No regressions match these filters.'; tr.append(td); tbody.append(tr);
+  }
+});
+
+dash.draw('audit-sum', (el) => {
+  const rows = window.sdState(el, 'audit');
+  el.textContent = rows ? `${rows.filter((r) => r.genuine === 'yes').length} of ${rows.length} were judged genuine.` : '—';
+});
+
+dash.draw('audittable', (tbody) => {
+  const rows = window.sdState(tbody, 'audit');
+  if (!rows) return window.sdFailRow(tbody, 'audit', 4);
+  tbody.replaceChildren();
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    window.sdCell(tr, r.id, 'sd-id');
+    const k = document.createElement('td'); k.append(window.sdPill(r.kind)); tr.append(k);
+    window.sdCell(tr, r.category);
+    window.sdCell(tr, r.genuine);
+    tbody.append(tr);
+  }
+});
+</script>
