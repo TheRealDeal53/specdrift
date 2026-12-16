@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "specdrift"
 version = "0.1.0"
 description = "Detect and verify documentation-example regressions across library releases, and propose tested repairs."
-readme = "../README.md"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []  # the core engine is stdlib-only so it can run inside minimal workers
 
